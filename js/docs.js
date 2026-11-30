@@ -65,7 +65,9 @@ async function docCreate(title,pages){
 async function docOpen(id){
   if(curDocId===id && D) return;
   await docFlush();
-  const data=await Store.get('doc:'+id);
+  let data;
+  try{ data=await Store.get('doc:'+id); }
+  catch(err){ if(err && err.rede){ toast('Sem internet: este documento ainda não foi baixado neste aparelho.'); return; } throw err; }
   if(!data){ toast('Documento não encontrado.'); return; }
   D={id}; curDocId=id; ws.current.doc=id; wsSave();
   docTitleEl.value=data.title||'';
@@ -73,6 +75,8 @@ async function docOpen(id){
   (data.pages||[]).forEach(p=>docPagesEl.appendChild(buildPage(p)));
   if(!docPagesEl.children.length) docPagesEl.appendChild(buildPage(newTextPage('')));
   renumber(); updateDocEmpty(); docScroll.scrollTop=0;
+  // celular: a página A4 cabe na largura da tela
+  if(matchMedia('(max-width:760px)').matches){ const w=docScroll.clientWidth-28; if(w>0 && w<794) setDocZoom(Math.max(0.4, Math.floor(w/794*100)/100)); }
   renderSidebar();
 }
 function docClose(){ D=null; curDocId=null; docPagesEl.innerHTML=''; updateDocEmpty(); }

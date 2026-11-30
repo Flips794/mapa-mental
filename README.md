@@ -16,6 +16,20 @@ Na primeira vez em cada aparelho, o site pede uma **chave de acesso** (token) co
 
 A chave fica guardada só naquele navegador. Clique no status (canto superior direito, "GitHub ✓") para abrir o repositório ou desconectar o aparelho.
 
+### 👥 Mesmo mapa em vários aparelhos (e pessoas)
+- **Quem tiver a chave** abre o site, cola a chave (o repositório já vem preenchido) e vê **os mesmos mapas, documentos e estudos**.
+- **Com internet**: cada alteração é salva no aparelho e sobe sozinha para o GitHub em poucos segundos.
+- **Sem internet**: o site abre com a cópia guardada no aparelho (todos os mapas e documentos são baixados automaticamente enquanto há conexão). Tudo o que você fizer fica salvo no aparelho — mesmo fechando a aba — e **sobe sozinho quando a internet voltar**.
+- **Dois aparelhos alterando o mesmo mapa**: as alterações são **juntadas tópico a tópico** (nada é sobrescrito). Se o mesmo texto foi mudado nos dois, vale o do aparelho que enviou por último. Documentos alterados nos dois ao mesmo tempo: fica a versão de um e a do outro vira uma cópia "(versão de outro aparelho)".
+- O status mostra a situação: **Salvo no GitHub ✓**, **Enviando…** ou **📴 Sem internet · N alterações guardadas no aparelho** (no celular, um ícone ✓ / ⇡ / 📴 — toque nele para ver).
+- ⚠ Dar a chave a alguém é dar acesso de leitura **e escrita** ao repositório de dados. Use validade (*Expiration*) e, se precisar cortar o acesso, apague a chave no GitHub e crie outra.
+
+### 📱 No celular
+- Toque para selecionar; **toque duplo** edita o texto; arraste para mover a tela; **dois dedos** para zoom.
+- Para **mover um tópico**, segure o dedo sobre ele por meio segundo e arraste.
+- Com um tópico selecionado aparece a barra **＋ Filho · ＋ Irmão · ✎ · 📝 · 🗑** (no lugar das teclas Tab, Enter e Delete).
+- A lista de mapas e o painel abrem pelos botões do topo e fecham sozinhos; documentos abrem ajustados à largura da tela.
+
 No repositório de dados:
 
 | Pasta | Conteúdo |
@@ -137,6 +151,8 @@ Botão **Estudos** no topo. Tudo fica junto com os mapas (no GitHub, em `estudos
 index.html          página principal
 css/app.css         estilos
 js/util.js          armazenamento, HTML seguro, utilidades
+js/sincronia.js     GitHub: salva no aparelho, envia quando há internet
+js/mescla.js        junta versões de aparelhos diferentes (mapas tópico a tópico)
 js/map.js           editor de mapa mental
 js/docs.js          editor de documentos / PDF
 js/outline.js       formato de texto do mapa, painel Texto e IA

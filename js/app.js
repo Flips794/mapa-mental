@@ -150,10 +150,12 @@ async function deleteItem(it){
     try{ await mergeLocalIntoGithub(); }
     catch(err){ if(err && err.auth){ githubAuthProblem(); return; } }
   }
+  if(Store.mode==='github'){ ligarSincronia(); document.body.classList.add('modo-github'); }
+  if(ehCelular()){ $('#sidebar').classList.add('collapsed'); $('#sbBtn').classList.remove('on'); showPanel(false); }
   try{ ws=await Store.get('ws'); }
   catch(err){
     if(err && err.auth){ githubAuthProblem(); return; }
-    fatal(Store.mode==='github' ? 'Não foi possível ler seus mapas no GitHub. Verifique a internet e recarregue a página.' : 'Não foi possível ler os dados do servidor local. Verifique se ele está rodando e recarregue a página.');
+    fatal(Store.mode==='github' ? 'Sem internet, e este aparelho ainda não tem uma cópia dos seus mapas. Conecte-se uma vez para baixá-los — depois eles abrem mesmo sem internet.' : 'Não foi possível ler os dados do servidor local. Verifique se ele está rodando e recarregue a página.');
     return;
   }
   if(!ws || !Array.isArray(ws.items)){
@@ -185,6 +187,7 @@ async function deleteItem(it){
   if(appMode==='est') estShown();
   const gh=Store.github;
   setStatus({server:'Pronto ✓', github:'GitHub ✓', local:'Pronto (só neste navegador)'}[Store.mode]);
+  if(Store.mode==='github') mostrarEstadoSync();
   $('#status').title = {
     server:'Tudo é salvo no servidor local (pasta dados/ do projeto) — igual em qualquer navegador deste computador',
     github: gh ? 'Tudo é salvo no repositório privado '+gh.cfg.owner+'/'+gh.cfg.repo+' — igual em qualquer aparelho. Clique para opções.' : '',
@@ -198,7 +201,9 @@ async function deleteItem(it){
         {label:'⏏  Desconectar este aparelho', danger:true, fn:()=>{ if(confirm('Desconectar este aparelho do GitHub? Seus mapas continuam no repositório; aqui será pedida a chave de novo.')) githubDisconnect(); }},
       ]);
     });
-    window.addEventListener('beforeunload',e=>{ if(Store.busy() || saveTimer || docSaveTimer){ e.preventDefault(); e.returnValue=''; } });
+    // o que já foi salvo fica no aparelho e sobe depois; só avisa se ainda há digitação não salva
+    window.addEventListener('beforeunload',e=>{ if(saveTimer || docSaveTimer){ e.preventDefault(); e.returnValue=''; } });
+    precarregarParaOffline();
   }
   if(Store.remote){
     buildMissingMirrors();
@@ -260,8 +265,62 @@ function showOnlineBanner(){
   document.body.insertBefore(b,document.body.firstChild);
 }
 
+/* ---------- GitHub: salvar no aparelho, enviar quando houver internet, juntar com outros aparelhos ---------- */
+/* tela pequena (celular) */
+function ehCelular(){ return matchMedia('(max-width:760px)').matches; }
+function fecharLateralNoCelular(){ if(ehCelular() && !$('#sidebar').classList.contains('collapsed')){ $('#sidebar').classList.add('collapsed'); $('#sbBtn').classList.remove('on'); } }
+// tocar fora da lista (no celular) fecha a lista
+document.addEventListener('pointerdown',e=>{ if(ehCelular() && !e.target.closest('#sidebar,#sbBtn,.menu')) fecharLateralNoCelular(); });
+$('#syncIco').addEventListener('click',()=>toast($('#status').textContent));
+sbList.addEventListener('click',e=>{ if(e.target.closest('.sb-item') && !e.target.closest('.more')) setTimeout(fecharLateralNoCelular,60); });
+function ligarSincronia(){
+  Store.aoSync=e=>{ mostrarEstadoSync(); if(e.erroChave && !document.querySelector('#ghRe')) githubAuthProblem(); };
+  Store.aoMesclar=(k,enviado,final)=>{
+    if(k==='ws' && ws){
+      const m=Mescla.mesclarWs(enviado, ws, final);
+      ws.items=m.items; ws.deletedIds=m.deletedIds;
+      renderSidebar();
+    } else if(k==='map:'+curMapId && M){
+      mesclaMapaPendente={id:curMapId, enviado, final};
+      aplicarMesclaMapa();
+    }
+  };
+  // documento alterado em dois aparelhos ao mesmo tempo: fica o daqui e o outro vira uma cópia
+  Store.aoCopiar=async(k,remoto)=>{
+    const m=/^doc:(.+)$/.exec(k); if(!m || !remoto || !ws) return;
+    const orig=ws.items.find(i=>i.id===m[1]);
+    const titulo=(remoto.title||(orig && orig.title)||'Documento')+' (versão de outro aparelho)';
+    const copia=Object.assign({}, remoto, {title:titulo}), id=genId();
+    await Store.set('doc:'+id, copia);
+    ws.items.push(Object.assign({id, type:'doc', title:titulo, updated:Date.now()}, Array.isArray(copia.pages) ? docMeta(copia) : {}));
+    await wsSave(); renderSidebar();
+    toast('Este documento também foi alterado em outro aparelho. A outra versão foi guardada como "'+titulo+'".');
+  };
+  window.addEventListener('online',()=>{ Store.enviarAgora().then(()=>syncFromServer()); precarregarParaOffline(); });
+  window.addEventListener('offline',mostrarEstadoSync);
+  // celular: ao trocar de app ou bloquear a tela, salva e envia na hora
+  document.addEventListener('visibilitychange',()=>{ if(document.hidden){ mapFlush(); docFlush(); Store.enviarAgora(); } });
+  setInterval(()=>{ const e=Store.estadoSync(); if(e && e.pendentes && navigator.onLine !== false) Store.enviarAgora(); }, 30000);
+}
+/* baixa todos os mapas e documentos para abrirem sem internet (só o que mudou) */
+let precarregando=false;
+async function precarregarParaOffline(){
+  if(precarregando || Store.mode!=='github' || !ws || navigator.onLine===false) return;
+  precarregando=true;
+  try{
+    for(const it of ws.items.slice()){
+      if(it.type!=='map' && it.type!=='doc') continue;
+      const k=it.type+':'+it.id;
+      if(await Store.sync.atualizado(k, it.updated)) continue;
+      try{ await Store.get(k); }catch(e){ if(e && e.rede) break; }
+      if(it.type==='doc') for(const p of (it.pdfs||[])){ if(await Store.sync.atualizado('pdf:'+p)) continue; try{ await Store.get('pdf:'+p); }catch(e){ if(e && e.rede) break; } }
+    }
+  } finally { precarregando=false; }
+}
+
 /* ---------- Cópias .md que ainda não existem em dados/texto ---------- */
 async function buildMissingMirrors(){
+  if(Store.mode==='github' && navigator.onLine===false) return;
   const have=new Set(await Store.textIds());
   for(const it of ws.items.filter(i=>i.type==='map' && !have.has(i.id))){
     try{ const d=await Store.get('map:'+it.id); if(d && (d.root||d.trees)){ const m=normalizeMap(d); await Store.setText(it.id, mapTitle(m), mapToText(m).text); } }catch(e){}

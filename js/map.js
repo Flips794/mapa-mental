@@ -107,7 +107,12 @@ function normalizeMap(d){
 /* ================= Abrir / trocar de mapa ================= */
 async function mapOpen(id){
   await mapFlush();
-  let data=await Store.get('map:'+id);
+  let data;
+  try{ data=await Store.get('map:'+id); }
+  catch(err){
+    if(err && err.rede && M){ toast('Sem internet: este mapa ainda não foi baixado neste aparelho.'); return; }
+    throw err;
+  }
   const hadTitle = data && typeof data.title==='string' && data.title.trim();
   data = data && (data.root || data.trees) ? normalizeMap(data) : defaultMap();
   // mapa antigo sem nome próprio: vale o nome que já aparece na lista
@@ -333,8 +338,12 @@ function bbox(){
 function fit(animated){
   const b=bbox(), r=canvas.getBoundingClientRect();
   if(!isFinite(b.x1) || !r.width) return;
-  const z=clamp(Math.min((r.width-120)/(b.x2-b.x1),(r.height-120)/(b.y2-b.y1)),0.25,1);
-  const tx=r.width/2-(b.x1+b.x2)/2*z, ty=r.height/2-(b.y1+b.y2)/2*z;
+  const cel=r.width<700, m=cel?24:120;
+  let z=clamp(Math.min((r.width-m)/(b.x2-b.x1),(r.height-m)/(b.y2-b.y1)),0.25,1);
+  let cx=(b.x1+b.x2)/2, cy=(b.y1+b.y2)/2;
+  // celular: o mapa inteiro ficaria ilegível; mostra legível a partir do tópico central (arraste/pinça para ver o resto)
+  if(cel && z<0.6){ z=0.6; const p=pos.get(M.root.id); if(p){ cx=p.x+p.w/2; cy=p.y+p.h/2; } }
+  const tx=r.width/2-cx*z, ty=r.height/2-cy*z;
   if(animated) animateView(tx,ty,z); else { view.x=tx; view.y=ty; view.z=z; applyView(); }
 }
 function centerOn(id){
@@ -406,25 +415,58 @@ $('#keysBtn').addEventListener('click',()=>$('#keysPop').classList.toggle('hidde
 
 /* ================= Ponteiro ================= */
 let ptr=null, drag=null, lastClick={id:null,t:0};
-
+/* toque (celular): dois dedos = zoom em pinça; arrastar um tópico só depois de segurar o dedo */
+const toques=new Map(); let pinca=null;
+const SEGURAR_MS=420;
+const distTq=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+function iniciarPinca(){
+  if(ptr && ptr.mode==='drag') endDrag(false);
+  if(ptr && ptr.segurar) clearTimeout(ptr.segurar);
+  ptr=null; canvas.classList.remove('panning','segurando');
+  const [a,b]=[...toques.values()];
+  pinca={d:Math.max(1,distTq(a,b)), z:view.z, vx:view.x, vy:view.y, cx:(a.x+b.x)/2, cy:(a.y+b.y)/2};
+}
+function moverPinca(){
+  const [a,b]=[...toques.values()], r=canvas.getBoundingClientRect();
+  const nz=clamp(pinca.z*distTq(a,b)/pinca.d,0.2,3);
+  const wx=(pinca.cx-r.left-pinca.vx)/pinca.z, wy=(pinca.cy-r.top-pinca.vy)/pinca.z;
+  const cx=(a.x+b.x)/2-r.left, cy=(a.y+b.y)/2-r.top;
+  view.z=nz; view.x=cx-wx*nz; view.y=cy-wy*nz; applyView();
+}
 canvas.addEventListener('pointerdown',e=>{
+  if(e.pointerType==='touch'){
+    toques.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(toques.size>=2){ if(toques.size===2) iniciarPinca(); e.preventDefault(); return; }
+  }
   if(e.button!==0 && e.button!==1) return;
   if(e.target.closest('.h,.zoombar,.keys-pop')) return;
   const nEl=e.target.closest('.node');
   if(nEl && nEl.classList.contains('editing')) return;
   $('#keysPop').classList.add('hidden');
   cancelAnimationFrame(anim);
-  ptr={mode:'pending', id:nEl?nEl.dataset.id:null, target:e.target, sx:e.clientX, sy:e.clientY, vx:view.x, vy:view.y, middle:e.button===1};
+  ptr={mode:'pending', id:nEl?nEl.dataset.id:null, target:e.target, sx:e.clientX, sy:e.clientY, vx:view.x, vy:view.y, middle:e.button===1, toque:e.pointerType==='touch'};
+  if(ptr.toque && ptr.id){
+    const meu=ptr;
+    ptr.segurar=setTimeout(()=>{ if(ptr===meu && ptr.mode==='pending'){ ptr.podeArrastar=true; canvas.classList.add('segurando'); try{ navigator.vibrate && navigator.vibrate(12); }catch(err){} } }, SEGURAR_MS);
+  }
   if(document.activeElement && document.activeElement!==document.body) document.activeElement.blur();
   canvas.setPointerCapture(e.pointerId);
   e.preventDefault();
 });
 canvas.addEventListener('pointermove',e=>{
+  if(e.pointerType==='touch' && toques.has(e.pointerId)){
+    toques.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(pinca && toques.size>=2){ moverPinca(); return; }
+  }
   if(!ptr) return;
   const dx=e.clientX-ptr.sx, dy=e.clientY-ptr.sy;
   if(ptr.mode==='pending'){
-    if(Math.hypot(dx,dy)<4) return;
-    const pn=ptr.id && findNodeFast(ptr.id);
+    if(Math.hypot(dx,dy)<(ptr.toque?8:4)) return;
+    if(ptr.segurar){ clearTimeout(ptr.segurar); ptr.segurar=null; }
+    canvas.classList.remove('segurando');
+    // no toque, deslizar sobre um tópico move a tela; para mover o tópico, segure antes de arrastar
+    if(ptr.toque && !ptr.podeArrastar){ ptr.mode='pan'; canvas.classList.add('panning'); }
+    const pn=ptr.mode==='pending' && ptr.id && findNodeFast(ptr.id);
     if(pn && !ptr.middle && isRootNode(pn)) startTreeMove(pn);
     else if(pn && !ptr.middle) startDrag(e);
     else { ptr.mode='pan'; canvas.classList.add('panning'); }
@@ -433,8 +475,17 @@ canvas.addEventListener('pointermove',e=>{
   else if(ptr.mode==='drag') moveDrag(e);
   else if(ptr.mode==='tree') moveTree(dx,dy);
 });
+function soltarToque(e){
+  if(e.pointerType!=='touch') return false;
+  toques.delete(e.pointerId);
+  if(pinca){ if(toques.size<2) pinca=null; return true; }   // fim da pinça não vale como toque
+  return false;
+}
 canvas.addEventListener('pointerup',e=>{
+  if(soltarToque(e)) return;
   if(!ptr) return;
+  if(ptr.segurar) clearTimeout(ptr.segurar);
+  canvas.classList.remove('segurando');
   const p=ptr; ptr=null; canvas.classList.remove('panning');
   if(p.mode==='drag'){ endDrag(true, toWorld(e.clientX,e.clientY)); return; }
   if(p.mode==='tree'){ canvas.classList.remove('moving-tree'); saveSoon(); return; }
@@ -448,7 +499,25 @@ canvas.addEventListener('pointerup',e=>{
   if(lastClick.id===p.id && now-lastClick.t<400){ lastClick={id:null,t:0}; selectNode(p.id); startInlineEdit(p.id); }
   else { lastClick={id:p.id,t:now}; selectNode(p.id); }
 });
-canvas.addEventListener('pointercancel',()=>{ if(ptr && ptr.mode==='drag') endDrag(false); ptr=null; canvas.classList.remove('panning'); });
+canvas.addEventListener('pointercancel',e=>{ soltarToque(e); if(ptr && ptr.segurar) clearTimeout(ptr.segurar); if(ptr && ptr.mode==='drag') endDrag(false); ptr=null; canvas.classList.remove('panning','segurando'); });
+
+/* celular: o painel cobre a metade de baixo; deixa o tópico visível na parte de cima */
+function centralizarAcimaDoPainel(id){
+  const p=pos.get(id); if(!p) return; const r=canvas.getBoundingClientRect();
+  const painel=$('#panel'), cobre=(!painel.classList.contains('hidden') && getComputedStyle(painel).position==='fixed') ? painel.getBoundingClientRect().height : 0;
+  const alvoY=(r.height-cobre)/2;
+  animateView(r.width/2-(p.x+p.w/2)*view.z, alvoY-(p.y+p.h/2)*view.z);
+}
+/* barra de ações para toque (sem teclado: Tab/Enter/Delete viram botões) */
+document.querySelectorAll('#acoesToque [data-acao]').forEach(b=>b.addEventListener('click',()=>{
+  const id=selectedId; if(!id || !M) return;
+  const a=b.dataset.acao;
+  if(a==='filho') addChild(id);
+  else if(a==='irmao'){ if(isRootNode(findNodeFast(id))) addChild(id); else addSibling(id); }
+  else if(a==='editar') startInlineEdit(id);
+  else if(a==='nota'){ showPanel(true); setPanelTab('topic'); centralizarAcimaDoPainel(id); }
+  else if(a==='excluir'){ if(isRootNode(findNodeFast(id))){ toast('O tópico central não pode ser excluído.'); return; } deleteNode(id); }
+}));
 
 world.addEventListener('click',e=>{
   const h=e.target.closest('.h'); if(!h) return;
@@ -579,6 +648,7 @@ function selectNode(id){
   if(editingId && editingId!==id) endInlineEdit();
   selectedId=id;
   for(const [k,e] of els) e.classList.toggle('sel',k===id);
+  document.body.classList.toggle('tem-sel', !!id);
   updatePanel();
   outlineOnSelect(id);
 }
@@ -957,11 +1027,28 @@ function saveSoon(){ fastIndex=null; outlineRefreshSoon(); setStatus('Salvando�
 async function saveNow(){
   saveTimer=null;
   if(!M || !curMapId) return;
+  aplicarMesclaMapa();             // versão de outro aparelho que chegou enquanto você editava
   const ok=await Store.set('map:'+curMapId, persistable());
   const it=ws.items.find(i=>i.id===curMapId);
   if(it){ const t=mapTitle(); const changed=it.title!==t; it.title=t; it.updated=Date.now(); await wsSave(); if(changed) renderSidebar(); }
   savedStatus(ok);
   scheduleMirror();
+}
+/* ---------- Outro aparelho alterou este mapa ao mesmo tempo: junta na tela ---------- */
+let mesclaMapaPendente=null;
+function aplicarMesclaMapa(){
+  if(!mesclaMapaPendente || !M) return;
+  if(editingId) return;            // espera terminar de digitar
+  const {id,enviado,final}=mesclaMapaPendente; mesclaMapaPendente=null;
+  if(id!==curMapId) return;
+  const m=normalizeMap(Mescla.mesclarMapa(enviado, persistable(), final));
+  if(!m.title && M.title) m.title=M.title;
+  const sel=selectedId;
+  M=m; past.length=0; future.length=0; updateHistoryBtns();
+  for(const e of els.values()) e.remove(); els.clear(); fastIndex=null;
+  selectedId = findNode(sel, M.root) ? sel : M.root.id;
+  if(appMode==='map'){ render(); outlineRefresh(true); }
+  toast('Alterações feitas em outro aparelho foram juntadas a este mapa.');
 }
 /* cópia legível em dados/texto/ (só no modo servidor), sem pesar a digitação */
 let mirrorTimer=null;

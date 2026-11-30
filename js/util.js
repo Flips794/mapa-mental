@@ -29,7 +29,8 @@ function ghConfig(){ try{ const c=JSON.parse(localStorage.getItem(GH_CFG_KEY)||'
 
 const Store = (()=>{
   const local = LocalStore();
-  let mode=null, gh=null;   // mode: 'server' | 'github' | 'local'
+  let mode=null, gh=null, sync=null;   // mode: 'server' | 'github' | 'local'
+  const viaSync=k=>!/^est:/.test(k);   // Estudos têm a própria cópia local e mescla
   const ready=(async()=>{
     if(/^https?:$/.test(location.protocol) && !/github\.io$/i.test(location.hostname)){
       try{
@@ -39,7 +40,19 @@ const Store = (()=>{
     }
     let cfg=ghConfig();
     if(!cfg && /github\.io$/i.test(location.hostname) && sessionStorage.getItem('mm-local-only')!=='1') cfg=await githubSetupDialog();
-    if(cfg){ gh=GitHubStore(cfg); mode='github'; return; }
+    if(cfg){
+      gh=GitHubStore(cfg); mode='github';
+      let ramo=''; try{ ramo=localStorage.getItem('mm-github-branch')||''; }catch(e){}
+      sync=CriarSincronia({
+        remoto:{ ler:k=>gh.lerComSha(k), gravar:(k,v,sha)=>gh.gravarComSha(k,v,sha), apagar:k=>gh.apagarRemoto(k) },
+        local, escopo:('gh:'+cfg.owner+'/'+cfg.repo).toLowerCase()+(ramo?'@'+ramo:''),
+        resolver:Mescla.resolver, igual:Mescla.igual,
+        aoMesclar:(...a)=>{ if(Store.aoMesclar) Store.aoMesclar(...a); },
+        aoCopiar:(...a)=>Store.aoCopiar ? Store.aoCopiar(...a) : undefined,
+        aoEstado:e=>{ if(Store.aoSync) Store.aoSync(e); },
+      });
+      return;
+    }
     mode='local';
   })();
   const H={'X-Mapa-Mental':'1'};
@@ -49,10 +62,14 @@ const Store = (()=>{
     get mode(){ return mode; },
     get remote(){ return mode==='server' || mode==='github'; },
     get github(){ return gh; },
+    get sync(){ return sync; },
+    /* envia já o que está pendente (ao sair da aba, ao voltar a internet) */
+    enviarAgora(){ return sync ? sync.enviar() : Promise.resolve(); },
+    estadoSync(){ return sync ? sync.estado() : null; },
     /* modo servidor/GitHub: erro de rede LANÇA exceção (nunca finge que está vazio) */
     async get(k){
       await ready;
-      if(mode==='github') return gh.get(k);
+      if(mode==='github') return viaSync(k) ? sync.ler(k) : gh.get(k);
       if(mode!=='server') return local.get(k);
       const r=await fetch(url(k),{cache:'no-store'});
       if(r.status===404) return undefined;
@@ -61,7 +78,7 @@ const Store = (()=>{
     },
     async set(k,v){
       await ready;
-      if(mode==='github') return gh.set(k,v);
+      if(mode==='github') return viaSync(k) ? sync.gravar(k,v) : gh.set(k,v);   // grava no aparelho e envia em seguida
       if(mode!=='server') return local.set(k,v);
       const bin=v instanceof ArrayBuffer;
       const body=bin?v:JSON.stringify(v);
@@ -81,7 +98,7 @@ const Store = (()=>{
     },
     async del(k){
       await ready;
-      if(mode==='github') return gh.del(k);
+      if(mode==='github') return viaSync(k) ? sync.apagar(k) : gh.del(k);
       if(mode!=='server') return local.del(k);
       try{ await fetch(url(k),{method:'DELETE',headers:H}); }catch(e){}
     },
@@ -100,8 +117,8 @@ const Store = (()=>{
     },
     /* espera os envios pendentes (GitHub) */
     busy(){ return mode==='github' && gh.busy(); },
-    /* intervalo mínimo entre salvamentos: no GitHub cada salvamento vira um registro no histórico */
-    delay(ms){ return mode==='github' ? Math.max(ms,2500) : ms; },
+    /* no GitHub o salvamento é no aparelho (rápido); o envio ao repositório já é agrupado pela sincronia */
+    delay(ms){ return ms; },
     local
   };
 })();
@@ -191,7 +208,62 @@ function GitHubStore(cfg){
   }
   const enc=new TextEncoder(), dec=new TextDecoder();
   const label=k=> k==='ws' ? 'lista de arquivos' : k.replace(':',' ');
+  const semRede=(msg)=>Object.assign(new Error(msg||'sem internet'),{rede:true});
+  const decodificar=(k,bytes)=> /^pdf:/.test(k) ? bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset+bytes.byteLength) : JSON.parse(dec.decode(bytes));
+  const codificar=v=> v instanceof ArrayBuffer ? new Uint8Array(v) : enc.encode(JSON.stringify(v));
+  /* lê arquivo + versão; sem internet lança {rede:true}; chave inválida lança {auth:true} */
+  async function lerComSha(k){
+    const path=pathOf(k);
+    let r; try{ r=await req('GET',path); }catch(e){ if(e.auth) throw e; throw semRede(); }
+    if(r.status===404){ shas.set(path,null); return undefined; }
+    if(!r.ok) throw semRede('GitHub respondeu '+r.status);
+    const j=await r.json();
+    if(Array.isArray(j)) throw new Error(path+' é uma pasta');
+    let bytes;
+    if(j.encoding==='base64' && j.content) bytes=b64ToBytes(j.content.replace(/\s/g,''));
+    else {
+      let r2; try{ r2=await req('GET',path,null,'application/vnd.github.raw+json'); }catch(e){ if(e.auth) throw e; throw semRede(); }
+      if(!r2.ok) throw semRede('GitHub respondeu '+r2.status);
+      bytes=new Uint8Array(await r2.arrayBuffer());
+    }
+    shas.set(path,j.sha);
+    return {valor:decodificar(k,bytes), sha:j.sha};
+  }
+  /* grava se a versão no repositório ainda for "sha"; senão devolve {conflito:true} para mesclar */
+  function gravarComSha(k,valor,sha){
+    const path=pathOf(k);
+    return enqueue(null, async()=>{
+      try{
+        const body={message:'Salva '+label(k), content:bytesToB64(codificar(valor))};
+        if(sha) body.sha=sha;
+        if(branch) body.branch=branch;
+        const r=await req('PUT',path,body);
+        if(r.ok){ const j=await r.json(); shas.set(path,j.content.sha); return {ok:true, sha:j.content.sha}; }
+        if(r.status===409 || r.status===422){ shas.delete(path); return {conflito:true}; }
+        return {erro:'GitHub respondeu '+r.status};
+      }catch(e){ return {erro:e.message, auth:!!e.auth}; }
+    }).then(res=>{
+      if(res && (res.ok || res.conflito)) return res;
+      throw Object.assign(new Error((res && res.erro) || 'sem internet'), res && res.auth ? {auth:true} : {rede:true});
+    });
+  }
+  /* apaga (passando pela lixeira/); sem internet lança erro para tentar depois */
+  async function apagarRemoto(k){
+    const atual=await lerComSha(k);
+    if(atual===undefined) return true;
+    const path=pathOf(k);
+    const ok=await enqueue(null, async()=>{
+      const stamp=new Date().toISOString().replace(/[:.]/g,'-');
+      const lix=await putBytes('lixeira/'+stamp+'__'+path.replace('/','_'),codificar(atual.valor),'Lixeira: '+label(k));
+      if(!lix) return false;
+      shas.set(path,atual.sha);
+      return deletePath(path,'Exclui '+label(k));
+    });
+    if(!ok) throw semRede();
+    return true;
+  }
   return {
+    lerComSha, gravarComSha, apagarRemoto,
     async get(k){
       const bytes=await readBytes(pathOf(k));
       if(bytes===undefined) return undefined;
@@ -452,8 +524,22 @@ function showLightbox(src){ const lb=$('#lightbox'); lb.querySelector('img').src
 $('#lightbox').addEventListener('click',()=>{ $('#lightbox').style.display='none'; });
 function download(a){ const l=document.createElement('a'); l.href=a.dataUrl; l.download=a.name; document.body.appendChild(l); l.click(); l.remove(); }
 function setStatus(t){ $('#status').textContent=t; }
-function savedStatus(ok){ const t=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}); const where={github:' no GitHub',server:'',local:' (só neste navegador)'}[Store.mode]||''; setStatus(ok?('Salvo'+where+' ✓ '+t):({github:'⚠ Não salvou no GitHub — verifique a internet',server:'⚠ Servidor fora do ar — não salvou'}[Store.mode]||'⚠ Falha ao salvar')); }
+function savedStatus(ok){ if(Store.mode==='github' && Store.sync){ mostrarEstadoSync(); return; } const t=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}); const where={github:' no GitHub',server:'',local:' (só neste navegador)'}[Store.mode]||''; setStatus(ok?('Salvo'+where+' ✓ '+t):({github:'⚠ Não salvou no GitHub — verifique a internet',server:'⚠ Servidor fora do ar — não salvou'}[Store.mode]||'⚠ Falha ao salvar')); }
 
+/* GitHub: o que está salvo neste aparelho e o que já subiu */
+function mostrarEstadoSync(){
+  const e=Store.estadoSync(); if(!e) return;
+  const t=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+  const el=$('#status'); el.classList.toggle('st-off', !!(e.offline && e.pendentes)); el.classList.toggle('st-pend', !!(e.pendentes && !e.offline));
+  if(e.erroChave) setStatus('⚠ Chave do GitHub');
+  else if(e.offline && e.pendentes) setStatus('📴 Sem internet · '+(e.pendentes>1 ? e.pendentes+' alterações guardadas' : '1 alteração guardada')+' no aparelho');
+  else if(e.offline) setStatus('📴 Sem internet · usando a cópia do aparelho');
+  else if(e.pendentes) setStatus('Enviando ao GitHub…');
+  else setStatus('Salvo no GitHub ✓ '+t);
+  // celular: o texto não cabe; fica um ícone (tocar mostra o texto)
+  const ico=$('#syncIco');
+  if(ico){ ico.textContent = e.erroChave ? '⚠' : e.offline ? '📴' : e.pendentes ? '⇡' : '✓'; ico.title=$('#status').textContent; ico.classList.toggle('alerta', !!(e.erroChave || (e.offline && e.pendentes))); }
+}
 /* menu flutuante simples: items = [{label, danger, fn}] */
 let openMenuEl=null;
 function closeMenu(){ if(openMenuEl){ openMenuEl.remove(); openMenuEl=null; } }
