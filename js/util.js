@@ -368,6 +368,19 @@ function githubSetupDialog(){
     const repo=d.querySelector('#ghRepo'), tok=d.querySelector('#ghToken'), msg=d.querySelector('#ghMsg');
     repo.value=GH_DEFAULT_REPO; setTimeout(()=>tok.focus(),50);
     d.querySelector('#ghLocal').onclick=()=>{ sessionStorage.setItem('mm-local-only','1'); d.remove(); resolve(null); };
+    /* o GitHub responde "não encontrado" quando a chave não enxerga o repositório privado: descobre o motivo */
+    const explicarSemAcesso=async(api,token,owner,name)=>{
+      let quem=null;
+      try{ const u=await fetch(api+'/user',{headers:{'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json'},cache:'no-store'}); if(u.ok) quem=(await u.json()).login||null; }catch(e){}
+      let t;
+      if(quem && quem.toLowerCase()!==owner.toLowerCase()) t='Esta chave é da conta "'+quem+'", mas o repositório é da conta "'+owner+'". Entre no GitHub com a conta '+owner+' e crie a chave por lá.';
+      else if(/^ghp_/.test(token)) t='Esta é uma chave clássica (começa com ghp_) e não tem acesso a repositórios privados. Crie uma chave nova seguindo o passo a passo abaixo.';
+      else t='A chave'+(quem?' da conta "'+quem+'"':'')+' não inclui o repositório "'+name+'". No GitHub, abra a chave, clique em Edit e: Repository access → Only select repositories → '+name+'; Permissions → Contents: Read and write. Salve e clique em Conectar de novo (a chave continua a mesma).';
+      msg.textContent=t; msg.className='gh-msg err';
+      const a=document.createElement('a'); a.href='https://github.com/settings/personal-access-tokens'; a.target='_blank'; a.rel='noopener noreferrer'; a.textContent=' Abrir minhas chaves no GitHub ↗';
+      msg.appendChild(a);
+      const ajuda=d.querySelector('.gh-help'); if(ajuda) ajuda.open=true;
+    };
     const go=async()=>{
       const [owner,name]=repo.value.trim().replace(/^https?:\/\/github\.com\//i,'').replace(/\.git$/,'').split('/');
       const token=tok.value.trim();
@@ -377,7 +390,7 @@ function githubSetupDialog(){
         const api=ghApiBase();
         const r=await fetch(api+'/repos/'+encodeURIComponent(owner)+'/'+encodeURIComponent(name),{headers:{'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json'},cache:'no-store'});
         if(r.status===401){ msg.textContent='Chave inválida ou vencida.'; msg.className='gh-msg err'; return; }
-        if(r.status===404){ msg.textContent='Repositório não encontrado (ou a chave não tem acesso a ele).'; msg.className='gh-msg err'; return; }
+        if(r.status===404){ await explicarSemAcesso(api, token, owner, name); return; }
         if(!r.ok){ msg.textContent='O GitHub respondeu '+r.status+'. Tente de novo.'; msg.className='gh-msg err'; return; }
         const j=await r.json();
         if(j.permissions && j.permissions.push===false){ msg.textContent='A chave só permite leitura. Marque Contents: Read and write.'; msg.className='gh-msg err'; return; }
