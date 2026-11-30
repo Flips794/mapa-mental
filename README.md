@@ -5,6 +5,18 @@ Mapas mentais e documentos **100% no navegador**. Sem login, sem servidor, sem m
 🌐 **Endereço principal:** https://flips794.github.io/mapa-mental/
 Os mapas, documentos e PDFs ficam no repositório **privado** [`Flips794/mapa-mental-dados`](https://github.com/Flips794/mapa-mental-dados) — online e iguais em qualquer aparelho.
 
+## 📲 Instalar como aplicativo (PC e celular)
+
+O Mapa Mental pode ser instalado como **aplicativo**: ganha ícone próprio, abre em janela/tela cheia e **funciona sem internet**. É o mesmo app no PC e no celular, sempre na versão mais nova, e todos os aparelhos ficam ligados ao mesmo repositório de dados.
+
+| Onde | Como instalar |
+|---|---|
+| **PC** (Chrome ou Edge) | abra https://flips794.github.io/mapa-mental/ e clique em **Instalar app** (no topo do site) ou no ícone de instalar na barra de endereço. Ele aparece na área de trabalho e no menu Iniciar como um programa. |
+| **Android** (Chrome) | abra o site e toque em **Instalar app** (ou menu ⋮ → **Instalar app**). O ícone vai para a tela inicial. |
+| **iPhone / iPad** (Safari) | abra o site, toque em **Compartilhar** (↑) → **Adicionar à Tela de Início**. |
+
+**Na primeira vez** que abrir o app em cada aparelho, cole a **chave do GitHub** (o repositório já vem preenchido). Depois ele **já abre conectado**, sem pedir de novo. No Android e no PC a chave colada no navegador já vale para o app; no iPhone o app instalado pede a chave uma vez.
+
 ## ☁️ Dados no GitHub
 
 Na primeira vez em cada aparelho, o site pede uma **chave de acesso** (token) com permissão só para o repositório de dados:

@@ -266,6 +266,28 @@ function showOnlineBanner(){
 }
 
 /* ---------- GitHub: salvar no aparelho, enviar quando houver internet, juntar com outros aparelhos ---------- */
+/* ---------- App instalável (PC e celular) ---------- */
+if('serviceWorker' in navigator && (location.protocol==='https:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname))){
+  window.addEventListener('load',()=>{ navigator.serviceWorker.register('sw.js').catch(()=>{}); });
+}
+const appInstalado=()=> matchMedia('(display-mode: standalone)').matches || navigator.standalone===true;
+const ehIOS=()=> /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+let pedidoInstalar=null;
+function mostrarBotaoInstalar(v){ $('#instalarBtn').classList.toggle('hidden', !v || appInstalado()); }
+window.addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); pedidoInstalar=e; mostrarBotaoInstalar(true); });
+window.addEventListener('appinstalled',()=>{ pedidoInstalar=null; mostrarBotaoInstalar(false); toast('Mapa Mental instalado! Abra pelo ícone na tela inicial ou na área de trabalho.'); });
+if(ehIOS() && !appInstalado()) mostrarBotaoInstalar(true);     // iPhone/iPad: não há pedido automático; mostra como fazer
+$('#instalarBtn').addEventListener('click',async()=>{
+  if(pedidoInstalar){ pedidoInstalar.prompt(); const r=await pedidoInstalar.userChoice.catch(()=>null); if(r && r.outcome==='accepted') mostrarBotaoInstalar(false); pedidoInstalar=null; return; }
+  const d=document.createElement('div'); d.className='modal';
+  const passos = ehIOS()
+    ? '<ol class="instalar-passos"><li>Abra este site no <b>Safari</b></li><li>Toque em <b>Compartilhar</b> (quadrado com a seta ↑)</li><li>Escolha <b>Adicionar à Tela de Início</b> e confirme</li></ol>'
+    : '<ol class="instalar-passos"><li><b>PC:</b> no Chrome ou Edge, clique no ícone <b>Instalar</b> na barra de endereço (ou menu ⋮ → <b>Instalar Mapa Mental</b>)</li><li><b>Android:</b> no Chrome, menu ⋮ → <b>Instalar app</b> / <b>Adicionar à tela inicial</b></li></ol>';
+  d.innerHTML='<div class="modal-box" style="padding:22px;max-width:440px"><b style="font-size:15px">📲 Instalar o Mapa Mental</b><p style="color:var(--muted);line-height:1.55;margin:8px 0 0">Vira um aplicativo com ícone próprio, abre em tela cheia e funciona sem internet. Na primeira vez você cola a chave do GitHub; depois ele já abre conectado.</p>'+passos+'<div style="text-align:right;margin-top:14px"><button class="btn-s primary" data-ok>Entendi</button></div></div>';
+  document.body.appendChild(d);
+  d.addEventListener('click',e=>{ if(e.target===d || e.target.closest('[data-ok]')) d.remove(); });
+});
+
 /* tela pequena (celular) */
 function ehCelular(){ return matchMedia('(max-width:760px)').matches; }
 function fecharLateralNoCelular(){ if(ehCelular() && !$('#sidebar').classList.contains('collapsed')){ $('#sidebar').classList.add('collapsed'); $('#sbBtn').classList.remove('on'); } }
