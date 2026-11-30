@@ -14,7 +14,7 @@ async function switchMode(m,opts){
   if(m===appMode) return;
   if(appMode==='map'){ if(editingId) endInlineEdit(); await mapFlush(); }
   else if(appMode==='doc') await docFlush();
-  appMode=m; ws.mode=m; wsSave();
+  appMode=m; ws.mode=m; try{ localStorage.setItem('mm-modo',m); }catch(e){}   // aba aberta é deste aparelho: não envia nada
   document.body.classList.toggle('mode-map',m==='map');
   document.body.classList.toggle('mode-doc',m==='doc');
   document.body.classList.toggle('mode-est',m==='est');
@@ -168,11 +168,14 @@ async function deleteItem(it){
   }
   ws.items=ws.items.filter(i=>i && typeof i.id==='string' && (i.type==='map'||i.type==='doc'));
   ws.current=ws.current||{};
+  try{ Object.assign(ws.current, JSON.parse(localStorage.getItem('mm-atual')||'{}')); }catch(e){}   // último mapa/documento aberto neste aparelho
   if(!ws.items.some(i=>i.type==='map')){
     const id=genId(); await Store.set('map:'+id, defaultMap());
     ws.items.unshift({id,type:'map',title:'Meu Mapa Mental',updated:Date.now()});
   }
-  appMode = ws.mode==='doc' ? 'doc' : ws.mode==='est' ? 'est' : 'map';
+  let modoLocal=null; try{ modoLocal=localStorage.getItem('mm-modo'); }catch(e){}
+  const modo=modoLocal||ws.mode;
+  appMode = modo==='doc' ? 'doc' : modo==='est' ? 'est' : 'map';
   document.body.classList.add('mode-'+appMode);
   document.querySelectorAll('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.mode===appMode));
 
@@ -322,18 +325,36 @@ function ligarSincronia(){
   window.addEventListener('offline',mostrarEstadoSync);
   // celular: ao trocar de app ou bloquear a tela, salva e envia na hora
   document.addEventListener('visibilitychange',()=>{ if(document.hidden){ mapFlush(); docFlush(); Store.enviarAgora(); } });
+  window.addEventListener('pagehide',()=>{ Store.enviarAgora(); });
   setInterval(()=>{ const e=Store.estadoSync(); if(e && e.pendentes && navigator.onLine !== false) Store.enviarAgora(); }, 30000);
 }
-/* baixa todos os mapas e documentos para abrirem sem internet (só o que mudou) */
+/* último mapa/documento aberto: lembrado neste aparelho (não vai para o GitHub) */
+function lembrarAtual(){ try{ localStorage.setItem('mm-atual', JSON.stringify((ws && ws.current) || {})); }catch(e){} }
+/* outro aparelho mudou o mapa/documento aberto? (compara o conteúdo, sem contar recolher/expandir) */
+async function mudouNoRepositorio(k){
+  if(await Store.sync.temPendente(k)) return false;
+  const remoto=await Store.get(k); if(!remoto) return false;
+  if(/^map:/.test(k)){
+    const sem=m=>{ const c=normalizeMap(JSON.parse(JSON.stringify(m))); const w=n=>{ delete n.collapsed; n.children.forEach(w); }; c.trees.forEach(t=>w(t.root)); return {title:c.title, trees:c.trees, files:c.files}; };
+    return !Mescla.igual(sem(remoto), sem(persistable()));
+  }
+  const atual=docSerialize();
+  return !Mescla.igual({title:remoto.title, pages:remoto.pages}, {title:atual.title, pages:atual.pages});
+}
+/* baixa todos os mapas e documentos para abrirem sem internet (só o que mudou: compara a versão de cada arquivo) */
 let precarregando=false;
 async function precarregarParaOffline(){
   if(precarregando || Store.mode!=='github' || !ws || navigator.onLine===false) return;
   precarregando=true;
   try{
+    const versoes={};
+    for(const dir of ['mapas','documentos']){
+      try{ versoes[dir]=await Store.github.listarShas(dir); }catch(e){ if(e && e.rede) return; versoes[dir]=new Map(); }
+    }
     for(const it of ws.items.slice()){
       if(it.type!=='map' && it.type!=='doc') continue;
-      const k=it.type+':'+it.id;
-      if(await Store.sync.atualizado(k, it.updated)) continue;
+      const k=it.type+':'+it.id, sha=versoes[it.type==='map'?'mapas':'documentos'].get(it.id+'.json');
+      if(!sha || await Store.sync.shaEmCache(k)===sha || await Store.sync.temPendente(k)) continue;
       try{ await Store.get(k); }catch(e){ if(e && e.rede) break; }
       if(it.type==='doc') for(const p of (it.pdfs||[])){ if(await Store.sync.atualizado('pdf:'+p)) continue; try{ await Store.get('pdf:'+p); }catch(e){ if(e && e.rede) break; } }
     }
@@ -361,7 +382,9 @@ async function syncFromServer(){
     const remote=await Store.get('ws');
     if(!remote || !Array.isArray(remote.items)) return;
     const newer=(id)=>{ const r=remote.items.find(i=>i.id===id), l=ws.items.find(i=>i.id===id); return r && l && (r.updated||0)>(l.updated||0); };
-    const mapChanged=curMapId && newer(curMapId), docChanged=curDocId && newer(curDocId);
+    // GitHub: confere o próprio arquivo aberto (a lista não é mais regravada a cada edição)
+    const mapChanged = Store.mode==='github' ? !!(curMapId && M && await mudouNoRepositorio('map:'+curMapId)) : (curMapId && newer(curMapId));
+    const docChanged = Store.mode==='github' ? !!(curDocId && D && await mudouNoRepositorio('doc:'+curDocId)) : (curDocId && newer(curDocId));
     const listChanged=JSON.stringify(remote.items)!==JSON.stringify(ws.items);
     remote.mode=ws.mode; remote.current=ws.current;
     ws=remote;

@@ -69,7 +69,7 @@ async function docOpen(id){
   try{ data=await Store.get('doc:'+id); }
   catch(err){ if(err && err.rede){ toast('Sem internet: este documento ainda não foi baixado neste aparelho.'); return; } throw err; }
   if(!data){ toast('Documento não encontrado.'); return; }
-  D={id}; curDocId=id; ws.current.doc=id; wsSave();
+  D={id}; curDocId=id; ws.current.doc=id; lembrarAtual();
   docTitleEl.value=data.title||'';
   docPagesEl.innerHTML='';
   (data.pages||[]).forEach(p=>docPagesEl.appendChild(buildPage(p)));
@@ -214,7 +214,12 @@ async function docSaveNow(){
   const data=docSerialize();
   const ok=await Store.set('doc:'+D.id,data);
   const it=ws.items.find(i=>i.id===D.id);
-  if(it){ const changed=it.title!==data.title; Object.assign(it,{title:data.title,updated:Date.now()},docMeta(data)); await wsSave(); if(changed) renderSidebar(); }
+  if(it){
+    const changed=it.title!==data.title, antes=JSON.stringify([it.title, it.pages, it.pdfs]);
+    Object.assign(it,{title:data.title,updated:Date.now()},docMeta(data));
+    if(JSON.stringify([it.title, it.pages, it.pdfs])!==antes) await wsSave();   // só se o nome ou as páginas mudaram
+    if(changed) renderSidebar();
+  }
   savedStatus(ok);
 }
 async function docFlush(){ if(D && docSaveTimer){ clearTimeout(docSaveTimer); await docSaveNow(); } }

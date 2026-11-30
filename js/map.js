@@ -117,7 +117,7 @@ async function mapOpen(id){
   data = data && (data.root || data.trees) ? normalizeMap(data) : defaultMap();
   // mapa antigo sem nome próprio: vale o nome que já aparece na lista
   if(!hadTitle){ const it=ws.items.find(i=>i.id===id); if(it && it.title) data.title=it.title; }
-  M=data; curMapId=id; ws.current.map=id;
+  M=data; curMapId=id; ws.current.map=id; aplicarRecolhidos(); lembrarAtual();
   past.length=0; future.length=0; editingId=null; editSession=null;
   matches=[]; matchSet=new Set(); $('#search').value=''; $('#searchCnt').textContent='';
   for(const e of els.values()) e.remove(); els.clear(); fastIndex=null;
@@ -392,7 +392,7 @@ function setAllCollapsed(collapse){
     if(firstClosed) selectedId=firstClosed.id;
   }
   fastIndex=null;
-  render(); fit(true); saveSoon();
+  render(); fit(true); visaoMudou();
   toast(collapse ? 'Tudo recolhido · clique no número de um ramo para abrir' : 'Tudo expandido');
 }
 /* ---------- Nova árvore no mesmo mapa ---------- */
@@ -748,7 +748,21 @@ function toggleCollapse(id){
   const f=findNode(id); if(!f || !f.node.children.length || !f.parent) return;
   pushHistory();
   f.node.collapsed=!f.node.collapsed;
-  render(); saveSoon();
+  render(); visaoMudou();
+}
+/* recolher/expandir é só a forma de ver: fica guardado neste aparelho e NÃO gera envio ao GitHub
+   (o estado vai junto, sem custo extra, quando houver uma alteração de verdade) */
+function visaoMudou(){ fastIndex=null; outlineRefreshSoon(); guardarRecolhidos(); }
+function guardarRecolhidos(){
+  if(!M || !curMapId) return;
+  const ids=[]; const w=n=>{ if(n.collapsed) ids.push(n.id); n.children.forEach(w); }; allRoots().forEach(r=>r.children.forEach(w));
+  try{ localStorage.setItem('mm-recolhidos:'+curMapId, JSON.stringify(ids)); }catch(e){}
+}
+function aplicarRecolhidos(){
+  let ids=null; try{ ids=JSON.parse(localStorage.getItem('mm-recolhidos:'+curMapId)||'null'); }catch(e){}
+  if(!Array.isArray(ids) || !M) return;
+  const s=new Set(ids); const w=n=>{ if(n.children.length) n.collapsed=s.has(n.id); n.children.forEach(w); };
+  allRoots().forEach(r=>r.children.forEach(w));
 }
 
 /* ================= Navegação pelo teclado ================= */
@@ -762,7 +776,7 @@ function navigate(key){
     let kids=n.children;
     if(isRootNode(n)) kids=kids.filter(c=>(c.side==='L')===wantLeft);
     if(!kids.length) return;
-    if(n.collapsed){ n.collapsed=false; render(); saveSoon(); }
+    if(n.collapsed){ n.collapsed=false; render(); visaoMudou(); }
     const c=pickNearest(kids); if(c) go(c.id);
   };
   if(key==='ArrowLeft' || key==='ArrowRight'){
@@ -1030,7 +1044,8 @@ async function saveNow(){
   aplicarMesclaMapa();             // versão de outro aparelho que chegou enquanto você editava
   const ok=await Store.set('map:'+curMapId, persistable());
   const it=ws.items.find(i=>i.id===curMapId);
-  if(it){ const t=mapTitle(); const changed=it.title!==t; it.title=t; it.updated=Date.now(); await wsSave(); if(changed) renderSidebar(); }
+  // a lista de arquivos (ws.json) só é regravada quando o nome muda — não a cada edição
+  if(it){ const t=mapTitle(); it.updated=Date.now(); if(it.title!==t){ it.title=t; await wsSave(); renderSidebar(); } }
   savedStatus(ok);
   scheduleMirror();
 }
@@ -1044,7 +1059,7 @@ function aplicarMesclaMapa(){
   const m=normalizeMap(Mescla.mesclarMapa(enviado, persistable(), final));
   if(!m.title && M.title) m.title=M.title;
   const sel=selectedId;
-  M=m; past.length=0; future.length=0; updateHistoryBtns();
+  M=m; aplicarRecolhidos(); past.length=0; future.length=0; updateHistoryBtns();
   for(const e of els.values()) e.remove(); els.clear(); fastIndex=null;
   selectedId = findNode(sel, M.root) ? sel : M.root.id;
   if(appMode==='map'){ render(); outlineRefresh(true); }
@@ -1056,7 +1071,8 @@ function scheduleMirror(){
   if(!Store.remote) return;
   clearTimeout(mirrorTimer);
   const id=curMapId;
-  mirrorTimer=setTimeout(()=>{ if(M && curMapId===id) Store.setText(id, mapTitle(), mapToText().text); }, Store.mode==='github' ? 30000 : 1500);
+  // GitHub: a cópia .md sai ao trocar de mapa/sair do app, ou depois de 5 min (não a cada edição)
+  mirrorTimer=setTimeout(()=>{ if(M && curMapId===id) Store.setText(id, mapTitle(), mapToText().text); }, Store.mode==='github' ? 300000 : 1500);
 }
 window.addEventListener('pagehide',()=>{ if(M && curMapId) Store.set('map:'+curMapId, persistable()); });
 

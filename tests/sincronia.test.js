@@ -163,3 +163,28 @@ test('atualizado: diz se a cópia do aparelho já está em dia (para baixar só 
   assert.equal(await s.atualizado('map:a', Date.now() + 60000), false);   // mudou depois de baixar
   assert.equal(await s.atualizado('map:a'), true);                  // sem data (PDF): basta ter cópia
 });
+
+test('digitando sem parar: espera uma pausa e envia uma vez só (com limite máximo de espera)', async () => {
+  const gh = githubFalso(), s = criar(gh, localFalso(), { atraso: 60, maxEspera: 400 });
+  for (let i = 0; i < 5; i++){ await s.gravar('map:a', mapa(['x' + i])); await new Promise(r => setTimeout(r, 20)); }
+  assert.equal(gh.gravacoes, 0);                         // ainda digitando: nada enviado
+  await new Promise(r => setTimeout(r, 150));
+  assert.equal(gh.gravacoes, 1);                         // parou: um envio, com a versão final
+  assert.deepEqual(filhos(gh.arq.get('map:a').valor), ['x4']);
+  // digitação que nunca para: o limite máximo garante o envio
+  const gh2 = githubFalso(), s2 = criar(gh2, localFalso(), { atraso: 60, maxEspera: 150 });
+  for (let i = 0; i < 12; i++){ await s2.gravar('map:a', mapa(['y' + i])); await new Promise(r => setTimeout(r, 25)); }
+  assert.ok(gh2.gravacoes >= 1);
+});
+
+test('shaEmCache: versão do repositório guardada no aparelho (para baixar só o que mudou)', async () => {
+  const gh = githubFalso(), s = criar(gh, localFalso());
+  gh.externo('map:a', mapa(['x']));
+  assert.equal(await s.shaEmCache('map:a'), null);
+  await s.ler('map:a');
+  assert.equal(await s.shaEmCache('map:a'), gh.arq.get('map:a').sha);
+  await s.gravar('map:a', mapa(['x', 'y']));
+  assert.equal(await s.shaEmCache('map:a'), null);       // alteração ainda não enviada
+  await s.enviar();
+  assert.equal(await s.shaEmCache('map:a'), gh.arq.get('map:a').sha);
+});

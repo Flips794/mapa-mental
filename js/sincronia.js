@@ -15,13 +15,14 @@ function CriarSincronia(opts){
   const resolver = opts.resolver;
   const igual = opts.igual || ((a, b) => JSON.stringify(a) === JSON.stringify(b));
   const idAba = opts.idAba || ('a' + Math.random().toString(36).slice(2, 10));
-  const atraso = opts.atraso == null ? 2500 : opts.atraso;
+  const atraso = opts.atraso == null ? 6000 : opts.atraso;          // envia depois de uma pausa sem alterações…
+  const maxEspera = opts.maxEspera == null ? 30000 : opts.maxEspera;  // …mas nunca espera mais do que isto
   const prefixo = 'ghc:' + (opts.escopo || '') + '|';
   const chavePend = prefixo + '__pendentes';
   const mem = new Map();                  // espelho rápido da cópia do aparelho
   const filas = new Map();                // uma alteração por chave por vez
   const est = { pendentes: 0, offline: false, enviando: false, erroChave: false, semCopiaLocal: false, ultimoEnvio: null };
-  let timer = null, enviando = null;
+  let timer = null, enviando = null, primeiroPendente = 0;
 
   const avisar = () => { if (opts.aoEstado) try { opts.aoEstado(Object.assign({}, est)); } catch (e) {} };
   const mudar = (o) => { let m = false; for (const k in o) if (est[k] !== o[k]){ est[k] = o[k]; m = true; } if (m) avisar(); };
@@ -100,8 +101,13 @@ function CriarSincronia(opts){
 
   /* ---------- envio ---------- */
   function agendar(){
-    if (timer) return;
-    timer = setTimeout(() => { timer = null; enviar(); }, atraso);
+    const agora = Date.now();
+    if (!primeiroPendente) primeiroPendente = agora;
+    if (timer){
+      if (agora - primeiroPendente >= maxEspera) return;   // já esperou demais: deixa o envio marcado sair
+      clearTimeout(timer);                                 // ainda alterando: adia (agrupa tudo num envio só)
+    }
+    timer = setTimeout(() => { timer = null; primeiroPendente = 0; enviar(); }, Math.max(0, Math.min(atraso, maxEspera - (agora - primeiroPendente))));
     if (timer && timer.unref) timer.unref();          // (Node/testes) não segura o processo
   }
   async function enviarUma(k){
@@ -167,6 +173,7 @@ function CriarSincronia(opts){
   return {
     ler, gravar, apagar, enviar, pronto,
     estado: () => Object.assign({}, est),
+    shaEmCache: async (k) => { const e = await relerAparelho(k); return e && !e.pendente && !e.apagar && e.sha ? e.sha : null; },
     temPendente: async (k) => { const e = await relerAparelho(k); return !!(e && e.pendente); },
     /* a cópia do aparelho está em dia? (alterado = quando o arquivo mudou pela última vez, se souber) */
     atualizado: async (k, alterado) => { const e = await relerAparelho(k); if (!e || e.apagar) return false; if (e.pendente) return true; return alterado == null ? true : (e.em || 0) >= alterado; },

@@ -262,8 +262,16 @@ function GitHubStore(cfg){
     if(!ok) throw semRede();
     return true;
   }
+  /* versões (sha) de todos os arquivos de uma pasta numa só consulta */
+  async function listarShas(dir){
+    let r; try{ r=await req('GET',dir); }catch(e){ if(e.auth) throw e; throw semRede(); }
+    if(r.status===404) return new Map();
+    if(!r.ok) throw semRede('GitHub respondeu '+r.status);
+    const j=await r.json();
+    return new Map((Array.isArray(j)?j:[]).map(f=>[f.name,f.sha]));
+  }
   return {
-    lerComSha, gravarComSha, apagarRemoto,
+    lerComSha, gravarComSha, apagarRemoto, listarShas,
     async get(k){
       const bytes=await readBytes(pathOf(k));
       if(bytes===undefined) return undefined;
