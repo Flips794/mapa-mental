@@ -148,7 +148,7 @@ A antiga Plantinha de Estudos agora mora aqui, com o mesmo desenho e as mesmas r
 - Botão 🌱 no topo mostra o estágio e o quanto do dia já foi feito; um toque abre a aba **Plantinha** (Evolução, Metas e Ajustes)
 - **Um calendário só**: o calendário de Estudos mostra as revisões, a saúde da planta em cada dia e as metas com prazo
 - Configuração em `estudos/plantinha.json` e metas em `estudos/metas.json`, no mesmo repositório de dados dos mapas
-- No Windows, a planta também fica na área de trabalho: `PlantinhaEstudos/windows/plantinha_windows.py` (lê os mesmos dados do GitHub)
+- No Windows, a planta também fica na área de trabalho: `plantinha/windows/plantinha_windows.py` (lê os mesmos dados do GitHub)
 
 ### 🏛️ Concursos
 Botão **Concursos** no topo: lista de concursos em aberto, com filtros (situação, só química, UF, busca) e o botão **🎯 Virar meta com prazo**, que cria uma meta na Plantinha com a data de fim das inscrições.
@@ -184,6 +184,10 @@ js/outline.js       formato de texto do mapa, painel Texto e IA
 js/estudos-core.js  Estudos: regras (revisões, domínio, retenção, estatísticas, simulados)
 js/estudos-dados.js Estudos: gravação mesclada entre aparelhos + cópia local de segurança
 js/estudos.js       Estudos: telas
+js/plantinha-*.js   Plantinha: regras (core), desenho, clima e telas
+js/concursos.js     aba Concursos
+plantinha/          Plantinha para a área de trabalho (windows/plantinha_windows.py) e a versão original para Linux
+concursos/          monitor de concursos (roda todo dia no GitHub Actions) e a lista dados.json
 tests/              testes automáticos (node --test tests/)
 js/app.js           barra lateral, modos e inicialização
 server/server.js    servidor local (Node, sem dependências) + instalar-servico.sh

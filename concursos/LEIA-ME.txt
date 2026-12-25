@@ -1,0 +1,52 @@
+MONITOR DE CONCURSOS - QUIMICA (PF, PCDF, PCMG, PM + Brasil inteiro)
+====================================================================
+
+DESDE 25/12/2026: faz parte do Mapa Mental (aba Concursos).
+- Roda sozinho todo dia as 06:17 no GitHub Actions (.github/workflows/concursos.yml)
+  e grava dados.json, que a aba Concursos le. Nao precisa deixar o PC ligado.
+- Para rodar no PC (relatorio em HTML): iniciar.bat
+- Copias antigas (.bak) estao em _backups\
+
+REQUISITO: Python 3 + requests + beautifulsoup4
+(Debian/Ubuntu: sudo apt install python3-requests python3-bs4)
+
+VER COMO FICA (sem internet): abra relatorio_exemplo.html (dados FICTICIOS, so para mostrar o visual).
+Para gerar de novo: python3 monitor_concursos.py --demo --sem-abrir
+
+USO
+- ./iniciar.sh   (ou: python3 monitor_concursos.py)
+Busca, gera relatorio_concursos.html e abre no navegador. Leva 1-2 minutos
+(varre PF, PCDF, PCMG, PM e os 27 estados). Use --sem-abrir para nao abrir o navegador.
+
+CORES
+- Verde   = inscricoes abertas
+- Azul    = edital publicado (inscricoes ainda vao abrir / em andamento)
+- Amarelo = autorizado/previsto ou banca definida
+- Cinza   = sem informacao clara / inscricoes encerradas (escondidas por padrao; use os filtros)
+- Etiquetas vermelhas/laranja = prazo de inscricao ou prova se aproximando (7 / 30 dias)
+
+PAGINA
+- "Em aberto agora": lista curta (so quem cita quimica ou perito), ordenada pelo prazo.
+- Filtros por status e "so os que citam quimica".
+- Itens novos desde a ultima execucao trazem a etiqueta NOVO.
+- Paginas de "lista de concursos" ficam marcadas e fora da lista curta.
+
+ABRIR SOZINHO AO LIGAR O PC
+- Windows: instalar_inicializacao.bat (desfazer: remover_inicializacao.bat)
+- Linux (ambiente grafico):
+    mkdir -p ~/.config/autostart
+    cat > ~/.config/autostart/monitor-concursos.desktop <<'X'
+    [Desktop Entry]
+    Type=Application
+    Name=Monitor de Concursos
+    Exec=/CAMINHO/DA/PASTA/iniciar.sh
+    X
+
+PERSONALIZAR (inicio do monitor_concursos.py)
+ALVO (orgaos e buscas), BRASIL_GERAL, VARRER_ESTADOS (False = mais rapido), JANELA_DIAS.
+
+BACKUPS: monitor_concursos.py.bak e relatorio_concursos.bak.html sao da versao anterior.
+
+AVISO
+Os dados vem de noticias e sao extraidos automaticamente: datas, valores e status
+podem estar incompletos ou errados. Confirme sempre no edital oficial.
