@@ -14,15 +14,18 @@ async function switchMode(m,opts){
   if(m===appMode) return;
   if(appMode==='map'){ if(editingId) endInlineEdit(); await mapFlush(); }
   else if(appMode==='doc') await docFlush();
+  else if(appMode==='flash') await flashFlush();
   appMode=m; ws.mode=m; try{ localStorage.setItem('mm-modo',m); }catch(e){}   // aba aberta é deste aparelho: não envia nada
   document.body.classList.toggle('mode-map',m==='map');
   document.body.classList.toggle('mode-doc',m==='doc');
   document.body.classList.toggle('mode-est',m==='est');
   document.body.classList.toggle('mode-conc',m==='conc');
+  document.body.classList.toggle('mode-flash',m==='flash');
   document.querySelectorAll('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.mode===m));
   if(m==='map'){ mapShown(); }
   else if(m==='est'){ await estShown(); return; }
   else if(m==='conc'){ concShown(); return; }
+  else if(m==='flash'){ await flashShown(); return; }
   else if(!opts.noAutoOpen && !D){
     const docs=ws.items.filter(i=>i.type==='doc');
     const target = docs.find(d=>d.id===ws.current.doc) || docs[0];
@@ -38,6 +41,7 @@ function renderSidebar(){
   if(!ws) return;
   if(appMode==='est'){ estRenderSidebar(); return; }
   if(appMode==='conc'){ concRenderSidebar(); return; }
+  if(appMode==='flash'){ fcRenderSidebar(); return; }
   const type=appMode;
   $('#sbTitle').textContent = type==='map' ? 'Mapas mentais' : 'Documentos';
   $('#sbNew').title = type==='map' ? 'Novo mapa mental' : 'Novo documento';
@@ -74,7 +78,7 @@ sbList.addEventListener('click',async e=>{
 });
 sbList.addEventListener('dblclick',e=>{ const row=e.target.closest('.sb-item'); if(row && !e.target.closest('.more')) renameItem(wsItem(row.dataset.id)); });
 
-$('#sbNew').addEventListener('click',()=>{ if(appMode==='map') newMap(); else if(appMode==='est') estAbrirRegistro({}); else if(appMode==='conc') return; else newDocument(); });
+$('#sbNew').addEventListener('click',()=>{ if(appMode==='map') newMap(); else if(appMode==='est') estAbrirRegistro({}); else if(appMode==='conc') return; else if(appMode==='flash'){ if(fcDados) fcNova(); } else newDocument(); });
 $('#sbPdf').addEventListener('click',()=>pickPdf('new'));
 $('#sbBtn').addEventListener('click',()=>{ $('#sidebar').classList.toggle('collapsed'); $('#sbBtn').classList.toggle('on',!$('#sidebar').classList.contains('collapsed')); if(appMode==='map') scheduleLayout(); });
 
@@ -178,7 +182,7 @@ async function deleteItem(it){
   }
   let modoLocal=null; try{ modoLocal=localStorage.getItem('mm-modo'); }catch(e){}
   const modo=modoLocal||ws.mode;
-  appMode = modo==='doc' ? 'doc' : modo==='est' ? 'est' : modo==='conc' ? 'conc' : 'map';
+  appMode = modo==='doc' ? 'doc' : modo==='est' ? 'est' : modo==='conc' ? 'conc' : modo==='flash' ? 'flash' : 'map';
   document.body.classList.add('mode-'+appMode);
   document.querySelectorAll('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.mode===appMode));
 
@@ -192,6 +196,8 @@ async function deleteItem(it){
   renderSidebar();
   if(appMode==='est') estShown();
   else if(appMode==='conc') concShown();
+  else if(appMode==='flash') flashShown();
+  if(appMode!=='flash') fcCarregar();   // em segundo plano: deixa os cards prontos para abrir sem internet
   plantaIniciar();                 // Plantinha no topo: carrega os estudos em segundo plano
   const gh=Store.github;
   setStatus({server:'Pronto ✓', github:'GitHub ✓', local:'Pronto (só neste navegador)'}[Store.mode]);
@@ -210,7 +216,7 @@ async function deleteItem(it){
       ]);
     });
     // o que já foi salvo fica no aparelho e sobe depois; só avisa se ainda há digitação não salva
-    window.addEventListener('beforeunload',e=>{ if(saveTimer || docSaveTimer){ e.preventDefault(); e.returnValue=''; } });
+    window.addEventListener('beforeunload',e=>{ if(saveTimer || docSaveTimer || fcTimer){ e.preventDefault(); e.returnValue=''; } });
     precarregarParaOffline();
   }
   if(Store.remote){
@@ -297,7 +303,7 @@ $('#instalarBtn').addEventListener('click',async()=>{
 });
 
 /* tela pequena (celular) */
-function ehCelular(){ return matchMedia('(max-width:760px)').matches; }
+function ehCelular(){ return matchMedia('(max-width:760px),(max-height:480px) and (pointer:coarse)').matches; }
 function fecharLateralNoCelular(){ if(ehCelular() && !$('#sidebar').classList.contains('collapsed')){ $('#sidebar').classList.add('collapsed'); $('#sbBtn').classList.remove('on'); } }
 // tocar fora da lista (no celular) fecha a lista
 document.addEventListener('pointerdown',e=>{ if(ehCelular() && !e.target.closest('#sidebar,#sbBtn,.menu')) fecharLateralNoCelular(); });
@@ -313,7 +319,7 @@ function ligarSincronia(){
     } else if(k==='map:'+curMapId && M){
       mesclaMapaPendente={id:curMapId, enviado, final};
       aplicarMesclaMapa();
-    }
+    } else if(k==='flashcards') flashAplicarMescla(enviado, final);
   };
   // documento alterado em dois aparelhos ao mesmo tempo: fica o daqui e o outro vira uma cópia
   Store.aoCopiar=async(k,remoto)=>{
@@ -329,7 +335,7 @@ function ligarSincronia(){
   window.addEventListener('online',()=>{ Store.enviarAgora().then(()=>syncFromServer()); precarregarParaOffline(); });
   window.addEventListener('offline',mostrarEstadoSync);
   // celular: ao trocar de app ou bloquear a tela, salva e envia na hora
-  document.addEventListener('visibilitychange',()=>{ if(document.hidden){ mapFlush(); docFlush(); Store.enviarAgora(); } });
+  document.addEventListener('visibilitychange',()=>{ if(document.hidden){ Promise.all([mapFlush(), docFlush(), flashFlush()]).then(()=>Store.enviarAgora()); } });
   window.addEventListener('pagehide',()=>{ Store.enviarAgora(); });
   setInterval(()=>{ const e=Store.estadoSync(); if(e && e.pendentes && navigator.onLine !== false) Store.enviarAgora(); }, 30000);
 }
@@ -397,6 +403,24 @@ async function syncFromServer(){
     else if(mapChanged){ const id=curMapId; curMapId=null; await mapOpen(id); }
     if(curDocId && (!ws.items.some(i=>i.id===curDocId) || docChanged)){ const id=curDocId; docClose(); if(ws.items.some(i=>i.id===id)) await docOpen(id); }
     if(listChanged || mapChanged) renderSidebar();
+    await flashSincronizar();
   }catch(e){ /* servidor fora do ar: tenta na próxima vez */ }
   finally{ syncing=false; }
+}
+
+/* ---------- iPhone / celular: teclado e zoom ---------- */
+// o Safari amplia a página ao focar um campo com letra pequena; no iPhone o gesto de pinça continua funcionando
+if(ehIOS()) document.querySelector('meta[name=viewport]').content+=', maximum-scale=1';
+/* no iPhone o teclado cobre a página em vez de encolhê-la: ajusta a altura do app ao que está visível */
+if(window.visualViewport){
+  const vv=visualViewport;
+  const ajustar=()=>{
+    const a=document.activeElement, digitando=!!a && (a.isContentEditable || /^(INPUT|TEXTAREA)$/.test(a.tagName));
+    const aberto=ehCelular() && digitando && vv.scale<1.05 && document.documentElement.clientHeight-vv.height>120;
+    document.body.classList.toggle('teclado',aberto);
+    document.body.style.height=aberto ? vv.height+'px' : '';
+    if(aberto && (vv.offsetTop || scrollY)) scrollTo(0,0);
+  };
+  vv.addEventListener('resize',ajustar); vv.addEventListener('scroll',ajustar);
+  document.addEventListener('focusout',()=>setTimeout(ajustar,60));
 }

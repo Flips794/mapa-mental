@@ -76,7 +76,7 @@ async function docOpen(id){
   if(!docPagesEl.children.length) docPagesEl.appendChild(buildPage(newTextPage('')));
   renumber(); updateDocEmpty(); docScroll.scrollTop=0;
   // celular: a página A4 cabe na largura da tela
-  if(matchMedia('(max-width:760px)').matches){ const w=docScroll.clientWidth-28; if(w>0 && w<794) setDocZoom(Math.max(0.4, Math.floor(w/794*100)/100)); }
+  if(ehCelular()){ const w=docScroll.clientWidth-28; if(w>0 && w<794) setDocZoom(Math.max(0.4, Math.floor(w/794*100)/100)); }
   renderSidebar();
 }
 function docClose(){ D=null; curDocId=null; docPagesEl.innerHTML=''; updateDocEmpty(); }

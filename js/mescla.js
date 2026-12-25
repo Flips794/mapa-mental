@@ -140,6 +140,33 @@ function mesclarWs(base, local, remoto){
   return Object.assign({}, R, L, { items, deletedIds: [...mortos].slice(-500) });
 }
 
+/* flashcards: categoria a categoria (nome e texto). Se os dois aparelhos mudaram o texto da mesma
+   categoria, fica o daqui e o outro vira uma cópia ao lado — nada se perde */
+function mesclarFlash(base, local, remoto){
+  const B = base || {}, L = local || {}, R = remoto || {};
+  const por = (x) => new Map((x.decks || []).filter(d => d && typeof d.id === 'string').map(d => [d.id, d]));
+  const mortos = new Set([...(L.deletedIds || []), ...(R.deletedIds || [])]);
+  const b = por(B), l = por(L), r = por(R), decks = [];
+  for (const id of [...l.keys(), ...[...r.keys()].filter(id => !l.has(id))]){
+    if (mortos.has(id)) continue;
+    const dl = l.get(id), dr = r.get(id), db = b.get(id);
+    if (!dl || !dr){ decks.push(dl || dr); continue; }
+    const m = Object.assign({}, dr, dl, { updated: Math.max(dl.updated || 0, dr.updated || 0) });
+    if (db && dl.title === db.title) m.title = dr.title;
+    if (dl.text === dr.text || (db && dr.text === db.text)) m.text = dl.text;
+    else if (db && dl.text === db.text) m.text = dr.text;
+    else {
+      m.text = dl.text;
+      const cid = (id + '-c' + (dr.updated || 0).toString(36)).slice(0, 80);
+      decks.push(m);
+      if (!l.has(cid) && !r.has(cid) && !mortos.has(cid)) decks.push(Object.assign({}, dr, { id: cid, title: (dr.title || 'Categoria') + ' (versão de outro aparelho)' }));
+      continue;
+    }
+    decks.push(m);
+  }
+  return { version: 1, decks, deletedIds: [...mortos].slice(-500) };
+}
+
 /* escolhe o que gravar quando o arquivo mudou no repositório desde a última leitura */
 function resolver(chave, base, local, remoto){
   if (remoto === undefined || remoto === null) return { valor: local };
@@ -147,12 +174,13 @@ function resolver(chave, base, local, remoto){
   if (igual(local, remoto) || igual(remoto, base)) return { valor: local };
   if (base !== undefined && base !== null && igual(local, base)) return { valor: remoto };
   if (chave === 'ws') return { valor: mesclarWs(base, local, remoto) };
+  if (chave === 'flashcards') return { valor: mesclarFlash(base, local, remoto) };
   if (/^map:/.test(chave)) return { valor: mesclarMapa(base, local, remoto) };
   if (/^doc:/.test(chave)) return { valor: local, copiaDoRemoto: remoto };
   return { valor: local };
 }
 
-const api = { estavel, igual, mesclarMapa, mesclarWs, resolver };
+const api = { estavel, igual, mesclarMapa, mesclarWs, mesclarFlash, resolver };
 if (typeof module !== 'undefined' && module.exports) module.exports = api;
 else root.Mescla = api;
 })(typeof self !== 'undefined' ? self : this);

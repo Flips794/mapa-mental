@@ -40,6 +40,7 @@ A chave fica guardada só naquele navegador. Clique no status (canto superior di
 - Toque para selecionar; **toque duplo** edita o texto; arraste para mover a tela; **dois dedos** para zoom.
 - Para **mover um tópico**, segure o dedo sobre ele por meio segundo e arraste.
 - Com um tópico selecionado aparece a barra **＋ Filho · ＋ Irmão · ✎ · 📝 · 🗑** (no lugar das teclas Tab, Enter e Delete).
+- As abas (Mapas, Documentos, Cards, Estudos, Concursos) ficam embaixo, ao alcance do polegar.
 - A lista de mapas e o painel abrem pelos botões do topo e fecham sozinhos; documentos abrem ajustados à largura da tela.
 
 No repositório de dados:
@@ -127,6 +128,24 @@ O app é sempre escuro, inclusive as páginas dos documentos e dos PDFs (as imag
 - Inserir páginas em branco entre as páginas do PDF, mover e excluir páginas
 - **Exportar PDF**: gera o documento final (páginas do PDF + o que você escreveu + páginas novas)
 
+### 🃏 Flashcards (aba Cards)
+Cada **categoria** é um texto simples, como no mapa: escreva ou cole na aba **Editar** e os cards aparecem prontos, com frente e verso.
+
+```markdown
+# Título
+## Subtítulo
+P: pergunta (frente)
+R: resposta (verso)
+- pode ter várias linhas e listas
+
+pergunta curta :: resposta curta
+```
+
+- **Escolher o que estudar**: na lista lateral, marque categorias, títulos, subtítulos ou cards soltos; tocar no nome estuda só aquilo; **Tudo misturado** embaralha todas as categorias
+- Os cards ficam numa lista que rola; toque para virar. O card cresce conforme o tamanho da resposta
+- **🤖 IA**: copia um pedido pronto (pode usar o mapa aberto como base) para o Claude ou o ChatGPT
+- Salvos junto com os mapas (`outros/flashcards.json`), funcionam sem internet e juntam as alterações de vários aparelhos. Entram no backup completo
+
 ### 📅 Estudos (calendário de revisões)
 Botão **Estudos** no topo. Tudo fica junto com os mapas (no GitHub, em `estudos/`).
 - **Registrar estudo**: escolha o tópico do mapa (ou um assunto livre), métodos, questões feitas/acertos, explicação sem consulta (com conferência pelos sub-tópicos do mapa), dificuldade percebida e tempo (opcional, ou pelo **cronômetro**, que sobrevive a recarregar a página)
@@ -189,6 +208,8 @@ js/concursos.js     aba Concursos
 plantinha/          Plantinha para a área de trabalho (windows/plantinha_windows.py) e a versão original para Linux
 concursos/          monitor de concursos (roda todo dia no GitHub Actions) e a lista dados.json
 tests/              testes automáticos (node --test tests/)
+js/flash-core.js    Flashcards: texto → cards, seleção e mistura
+js/flash.js         Flashcards: telas
 js/app.js           barra lateral, modos e inicialização
 server/server.js    servidor local (Node, sem dependências) + instalar-servico.sh
 vendor/pdfjs/       PDF.js 3.11.174 (Mozilla, Apache 2.0) para ler PDFs

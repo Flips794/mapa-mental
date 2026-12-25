@@ -538,7 +538,7 @@ function abToB64(buf){ let s=''; const u=new Uint8Array(buf); for(let i=0;i<u.le
 function b64ToAb(b){ const s=atob(b); const u=new Uint8Array(s.length); for(let i=0;i<s.length;i++) u[i]=s.charCodeAt(i); return u.buffer; }
 const SAFE_ID=/^[A-Za-z0-9_-]{1,80}$/;
 async function exportAll(){
-  await mapFlush(); await docFlush();
+  await mapFlush(); await docFlush(); await flashFlush();
   setStatus('Preparando backup…');
   const out={format:'mapa-mental-backup', version:1, exported:new Date().toISOString(), items:[], maps:{}, docs:{}, pdfs:{}};
   for(const it of ws.items){
@@ -558,6 +558,7 @@ async function exportAll(){
       out.estudos=ed.exportar();
     }catch(e){ console.warn('Estudos fora do backup', e); estAviso=' Atenção: não consegui incluir os Estudos no backup.'; }
   }
+  out.flashcards=await flashExportar();
   const blob=new Blob([JSON.stringify(out)],{type:'application/json'});
   const url=URL.createObjectURL(blob), a=document.createElement('a');
   a.href=url; a.download='mapa-mental-tudo-'+new Date().toISOString().slice(0,10)+'.json';
@@ -590,8 +591,9 @@ async function importBackup(obj){
   if(obj.estudos && obj.estudos.arquivos && typeof estGarantirDados==='function'){
     const ed=await estGarantirDados(); est=await ed.importar(obj.estudos);   // mescla: nada existente é perdido
   }
+  const cards = obj.flashcards ? await flashImportar(obj.flashcards) : 0;
   await wsSave(); renderSidebar();
   if(Store.remote) buildMissingMirrors();
   if(est && appMode==='est') estRender();
-  toast(added+' item(ns) importado(s)'+(skipped?' · '+skipped+' já existiam e foram mantidos':'')+(est?' · Estudos mesclados':''));
+  toast(added+' item(ns) importado(s)'+(skipped?' · '+skipped+' já existiam e foram mantidos':'')+(est?' · Estudos mesclados':'')+(cards?' · '+cards+' categoria(s) de flashcards':''));
 }

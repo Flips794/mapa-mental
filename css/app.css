@@ -625,7 +625,7 @@ header{padding-top:env(safe-area-inset-top);height:calc(46px + env(safe-area-ins
   body.mode-map.tem-sel .acoes-toque{display:flex}
 }
 
-@media(max-width:760px){
+@media (max-width:760px),(max-height:480px) and (pointer:coarse){
   header{gap:4px;padding-left:6px;padding-right:6px}
   .seg button{padding:0 9px}
   .seg button .lbl{display:none}
@@ -721,7 +721,7 @@ body.mode-conc #sbNew{display:none}
 .est-cal-dia.pl-fraco,.est-cal-dia.pl-vazio{box-shadow:inset 0 -3px 0 rgba(239,68,68,.75)}
 .est-cal-dia.pl-folga{box-shadow:inset 0 -3px 0 #38bdf8}
 .mk.meta{background:rgba(99,102,241,.18);color:#c7d2fe}.mk.meta.feita{background:rgba(34,197,94,.18);color:#86efac}
-@media (max-width:760px){
+@media (max-width:760px),(max-height:480px) and (pointer:coarse){
   .pl-card{flex-direction:column}
   .pl-card .pl-canvas,.pl-card.grande .pl-canvas{flex:none;max-width:none;width:100%;height:230px}
   .pl-card.grande .pl-canvas{height:300px}
@@ -758,10 +758,164 @@ body.mode-conc #sbNew{display:none}
 html[data-theme=dark] .page .page-tools,html[data-theme=dark] .page .page-num{filter:invert(1) hue-rotate(180deg)}
 .pl-card.grande .pl-canvas{flex:1 1 auto;min-width:0}
 .pl-card.grande .pl-info{flex:0 0 340px}
-@media (max-width:760px){ .pl-card.grande .pl-info{flex:none} }
+@media (max-width:760px),(max-height:480px) and (pointer:coarse){ .pl-card.grande .pl-info{flex:none} }
 /* topo sem faixa "sombreada" no celular: a barra de status do iPhone fica por cima,
    e o cabeçalho usa a mesma cor do fundo do app (25/12/2026) */
 html{background:var(--bg)}
-@media(max-width:760px){
+@media (max-width:760px),(max-height:480px) and (pointer:coarse){
   header{background:var(--bg);border-bottom-color:transparent;box-shadow:none}
+}
+
+/* ---------- Flashcards ---------- */
+body.mode-flash .map-only,body.mode-flash .doc-only{display:none!important}
+body:not(.mode-flash) .flash-only{display:none!important}
+#flashView{flex:1;display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--bg)}
+.fc-bar{display:flex;align-items:center;gap:8px;padding:8px 14px;background:var(--panel);border-bottom:1px solid var(--line)}
+.fc-bar .btn-s,.fc-ed .btn-s{height:32px;font-size:13px;white-space:nowrap}
+.fc-bar .btn-s.on{background:var(--accent-bg);color:var(--accent-ink);border-color:transparent}
+.fc-abas{display:flex;background:var(--hover);border-radius:9px;padding:2px;gap:2px}
+.fc-abas button{border:0;background:transparent;height:30px;padding:0 16px;border-radius:7px;font-size:13.5px;color:var(--muted);cursor:pointer}
+.fc-abas button[aria-selected=true]{background:var(--surface);color:var(--ink);font-weight:600;box-shadow:0 1px 2px var(--shadow2)}
+.fc-acoes{display:flex;gap:6px}
+.fc-corpo{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.fc-corpo.cards{padding:6px 22px 60px}
+.fc-corpo.cards>*{max-width:1180px;margin-left:auto;margin-right:auto}
+.fc-grupo{font-size:17px;font-weight:650;margin:20px 0 10px;line-height:1.3}
+.fc-grupo small{display:block;font-size:12px;font-weight:400;color:var(--muted);margin-bottom:1px}
+.fc-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px;margin-top:12px}
+.fc-card{min-width:0;min-height:168px;display:flex;flex-direction:column;gap:10px;padding:12px 16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--surface);
+  cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;overflow-wrap:anywhere}
+.fc-card:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+.fc-card.verso{background:var(--accent-bg);border-color:#454d86}
+.fc-rot{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:var(--muted)}
+.fc-rot em{font-style:normal;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fc-card.verso .fc-rot{color:var(--accent-ink)}
+.fc-txt{margin:auto 0;font-size:17px;line-height:1.5}
+.fc-card:not(.verso) .fc-txt{font-weight:550}
+.fc-card.verso .fc-txt{font-size:16px}
+.fc-txt p{margin:0 0 8px}.fc-txt ul,.fc-txt ol{margin:0 0 8px;padding-left:22px}.fc-txt li{margin:2px 0}.fc-txt>:last-child{margin-bottom:0}
+.fc-txt a{color:var(--anchor)}
+.fc-txt code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;background:var(--code-bg);border-radius:4px;padding:0 4px}
+.fc-falta{color:var(--muted);font-weight:400;font-size:15px}
+.fc-fim{text-align:center;color:var(--muted);font-size:12.5px;padding:26px 0 6px}
+/* edição */
+.fc-corpo.editar{display:flex;overflow:hidden}
+.fc-ed{flex:1 1 50%;min-width:0;display:flex;flex-direction:column;border-right:1px solid var(--line);background:var(--panel)}
+.fc-ed-top,.fc-ed-fer{display:flex;align-items:center;gap:6px;padding:8px 12px 0}
+.fc-ed-fer{padding-bottom:8px;border-bottom:1px solid var(--line)}
+.fc-ed-top input,.fc-ed-top select{height:34px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit;font-size:14px;padding:0 10px;min-width:0;outline:0}
+.fc-ed-top input{flex:1 1 50%;font-weight:600}.fc-ed-top select{flex:0 1 38%}
+.fc-ed-top input:focus{border-color:var(--ring)}
+#fcTexto{flex:1;min-height:0;width:100%;border:0;outline:0;resize:none;background:transparent;color:var(--ink);padding:14px 16px 30px;line-height:1.6;font-size:14px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+#fcTexto::placeholder{color:var(--ph)}
+.fc-ed-pe{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.fc-ed-pe .alerta{color:#fbbf24}
+.fc-previa{flex:1 1 50%;min-width:0;overflow:auto;padding:14px 16px 40px;display:grid;gap:12px;align-content:start}
+/* lista lateral: o que estudar */
+body.mode-flash #sidebar{flex-basis:290px;max-width:290px}
+.fc-dica{font-size:12px;color:var(--muted);line-height:1.45;padding:2px 8px 8px}
+.fc-lin{display:flex;align-items:center;min-height:32px;border-radius:7px;padding-left:calc(var(--nv,0)*14px)}
+.fc-lin:hover{background:var(--hover)}
+.fc-lin button{border:0;background:transparent;color:inherit;font:inherit;cursor:pointer;padding:0;touch-action:manipulation}
+.fc-lin .fc-seta{width:22px;height:32px;color:var(--muted);font-size:17px;flex:0 0 auto}
+.fc-seta.ab{transform:rotate(90deg)}.fc-seta:disabled{visibility:hidden}
+.fc-lin.todas{border-bottom:1px solid var(--line);border-radius:0;padding:0 0 4px 0;margin-bottom:4px}
+.fc-lin.card{padding-left:calc(var(--nv,0)*14px + 22px)}
+.fc-cx{width:28px;height:32px;flex:0 0 auto;display:flex;align-items:center;justify-content:center}
+.fc-cx i{width:17px;height:17px;border:1.5px solid #5b6472;border-radius:5px;display:block;position:relative}
+.fc-cx.sim i,.fc-cx.parte i{background:#4f46e5;border-color:#4f46e5}
+.fc-cx.sim i::after{content:"";position:absolute;left:4.5px;top:1px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(42deg)}
+.fc-cx.parte i::after{content:"";position:absolute;left:3px;right:3px;top:6px;height:2px;background:#fff}
+.fc-lin .fc-nm{flex:1;min-width:0;height:32px;text-align:left;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 4px}
+.fc-lin.deck>.fc-nm,.fc-lin.todas .fc-nm{font-weight:600}
+.fc-lin.card .fc-nm{color:var(--muted);font-size:12.5px}
+.fc-n{font-size:11.5px;color:var(--muted);padding:0 6px;font-variant-numeric:tabular-nums}
+.fc-lin .fc-mais{width:28px;height:32px;color:var(--muted)}
+.fc-ir{display:none}
+
+/* =========================================================
+   Celular — ajustado ao iPhone 13 (390 × 844): abas embaixo, ao
+   alcance do polegar; barras em uma linha só; alvos de toque de
+   40 px ou mais; respeita o entalhe, a barra de início e o teclado.
+   ========================================================= */
+:root{--abas:0px}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (max-width:760px),(max-height:480px) and (pointer:coarse){
+  :root{--abas:calc(54px + env(safe-area-inset-bottom))}
+  html,body{overscroll-behavior:none}
+  body{height:100dvh;padding:0 env(safe-area-inset-right) var(--abas) env(safe-area-inset-left)}
+  button,a,select,label{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  header{height:calc(48px + env(safe-area-inset-top))}
+  header .ib{height:40px;min-width:40px}
+  header .ib svg{width:19px;height:19px}
+  header .logo .dot{display:none}
+  body:not(.mode-map) header .logo .hide-sm{display:inline!important;font-size:16px}
+  body.mode-map header .logo,body.mode-map header #instalarBtn{display:none}
+  .search{height:38px}
+  .planta-btn{padding:0 6px}
+  .seg{position:fixed;left:0;right:0;bottom:0;margin:0;gap:0;height:var(--abas);padding:0 calc(4px + env(safe-area-inset-right)) env(safe-area-inset-bottom) calc(4px + env(safe-area-inset-left));border-radius:0;background:var(--panel);border-top:1px solid var(--line)}
+  .seg button{flex:1 1 0;min-width:0;height:53px;padding:0;flex-direction:column;justify-content:center;gap:4px;font-size:11px;border-radius:0}
+  .seg button svg{width:22px;height:22px}
+  .seg button .lbl{display:block}
+  .seg button.on{background:transparent;box-shadow:none;color:var(--accent-ink);font-weight:600}
+  body.teclado{--abas:0px;padding-bottom:0}
+  body.teclado .seg{display:none}
+  .zoombar{bottom:10px;left:10px}.zoombar .ib{height:40px;min-width:40px}.zoombar .sep,#keysBtn{display:none}
+  .acoes-toque{bottom:66px}
+  .acoes-toque button{height:44px}
+  #panel{bottom:var(--abas);height:min(56dvh,560px)}
+  body.teclado #panel{height:auto;top:calc(48px + env(safe-area-inset-top));position:absolute}
+  .p-tabs button{height:44px}.pt-bar .ib,.p-actions .ib{height:38px;min-width:38px}
+  .fmtbar button{width:40px;height:38px}
+  #mapText,.pt-mirror{font-size:15px}
+  #sidebar,body.mode-flash #sidebar{top:calc(48px + env(safe-area-inset-top));bottom:var(--abas);width:min(88vw,360px);max-width:none;padding-left:env(safe-area-inset-left)}
+  .sb-item{height:44px;font-size:15px}.sb-item .more{opacity:1;width:40px;height:40px;font-size:18px}
+  .sb-head .ib{height:40px;min-width:40px;font-size:14px}.sb-head #sbNew{font-size:22px}
+  .menu button{padding:12px 14px;font-size:15px}
+  .btn-s{min-height:38px;font-size:13.5px}
+  .modal{padding:calc(10px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom))}
+  .modal-box{max-height:100%}
+  .modal-head .ib{height:40px;min-width:40px}
+  #toast{bottom:calc(var(--abas) + 16px)}
+  /* barras compridas: uma linha que desliza para o lado, em vez de 3 ou 4 linhas */
+  .doc-bar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:5px 8px}
+  .doc-bar>*{flex:0 0 auto}.doc-bar .spacer{display:none}.doc-bar .ib{height:38px;min-width:38px}.doc-bar select{height:36px}.doc-bar .doc-title{width:170px}
+  .est-bar{gap:6px;padding:6px 8px}
+  .est-abas{flex:1 0 100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+  .est-abas button{flex:0 0 auto;height:40px;font-size:14px;padding:0 13px}.est-abas::after{content:"";flex:0 0 24px}
+  .est-abas::-webkit-scrollbar,.doc-bar::-webkit-scrollbar{display:none}
+  .est-crono .ib{height:36px;min-width:36px}
+  .est-body{padding:12px 12px 32px}
+  .est-linha2{flex-direction:column}
+  .est-form input:not([type=checkbox]):not([type=radio]),.est-form select,.cc-filtros input,.cc-filtros select{height:42px}
+  .cc{padding:12px 12px 32px}
+  /* flashcards */
+  .fc-bar{flex-wrap:wrap;gap:8px;padding:6px 12px 8px}
+  .fc-bar .spacer{display:none}
+  .fc-abas{flex:1}.fc-abas button{flex:1;height:38px;padding:0 8px;font-size:15px}
+  .fc-escolher{height:42px!important}
+  .fc-acoes{flex:1 0 100%}.fc-acoes .btn-s{flex:1;height:40px;padding:0 6px}
+  .fc-corpo.cards{padding:0 12px 28px}
+  .fc-grade{gap:10px}
+  .fc-card{min-height:180px;padding:14px 18px 20px;border-radius:16px}
+  .fc-txt{font-size:19px}.fc-card.verso .fc-txt{font-size:17px}
+  .fc-ed{border-right:0}.fc-previa{display:none}
+  .fc-ed-top{padding:6px 12px 0}.fc-ed-top input,.fc-ed-top select{height:42px;font-size:16px}.fc-ed-top .ib{height:42px;min-width:38px;font-size:18px;padding:0}
+  .fc-ed-fer{overflow-x:auto;scrollbar-width:none}.fc-ed-fer .btn-s{flex:1 0 auto;height:40px}
+  #fcTexto{font-size:16px;padding:12px 14px 24px}
+  .fc-ed-pe .btn-s{height:42px;padding:0 18px;font-size:15px}
+  body.teclado .fc-bar{display:none}
+  .fc-dica{font-size:13px}
+  .fc-lin{min-height:44px}.fc-lin .fc-seta{width:32px;height:44px;font-size:21px}.fc-cx{width:40px;height:44px}.fc-cx i{transform:scale(1.25)}
+  .fc-lin.card{padding-left:calc(var(--nv,0)*14px + 26px)}
+  .fc-lin .fc-nm{height:44px;font-size:15px}.fc-lin.card .fc-nm{font-size:14px}.fc-n{font-size:13px}.fc-lin .fc-mais{width:40px;height:44px;font-size:18px}
+  .fc-ir{display:block;position:sticky;bottom:-12px;padding:10px 0 12px;background:var(--sidebar)}.fc-ir .btn-s{width:100%;height:46px;font-size:16px}
+}
+/* telefone deitado: pouca altura, então as abas ficam em uma linha baixa */
+@media (max-height:480px) and (pointer:coarse){
+  :root{--abas:calc(38px + env(safe-area-inset-bottom))}
+  .seg button{flex-direction:row;height:37px;gap:6px;font-size:12px}.seg button svg{width:18px;height:18px}
+  .fc-bar{flex-wrap:nowrap}.fc-abas{flex:0 0 auto}.fc-acoes{flex:1 1 auto;justify-content:flex-end}.fc-acoes .btn-s{flex:0 1 auto;padding:0 10px}
+  #panel{height:70dvh}
 }
