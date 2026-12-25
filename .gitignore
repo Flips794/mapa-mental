@@ -2,3 +2,7 @@
 importar-whimsical/
 dados/
 .superpowers/
+_backups/
+concursos/relatorio_concursos.html
+concursos/relatorio_exemplo.html
+concursos/__pycache__/

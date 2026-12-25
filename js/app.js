@@ -18,9 +18,11 @@ async function switchMode(m,opts){
   document.body.classList.toggle('mode-map',m==='map');
   document.body.classList.toggle('mode-doc',m==='doc');
   document.body.classList.toggle('mode-est',m==='est');
+  document.body.classList.toggle('mode-conc',m==='conc');
   document.querySelectorAll('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.mode===m));
   if(m==='map'){ mapShown(); }
   else if(m==='est'){ await estShown(); return; }
+  else if(m==='conc'){ concShown(); return; }
   else if(!opts.noAutoOpen && !D){
     const docs=ws.items.filter(i=>i.type==='doc');
     const target = docs.find(d=>d.id===ws.current.doc) || docs[0];
@@ -35,6 +37,7 @@ const sbList=$('#sbList');
 function renderSidebar(){
   if(!ws) return;
   if(appMode==='est'){ estRenderSidebar(); return; }
+  if(appMode==='conc'){ concRenderSidebar(); return; }
   const type=appMode;
   $('#sbTitle').textContent = type==='map' ? 'Mapas mentais' : 'Documentos';
   $('#sbNew').title = type==='map' ? 'Novo mapa mental' : 'Novo documento';
@@ -71,7 +74,7 @@ sbList.addEventListener('click',async e=>{
 });
 sbList.addEventListener('dblclick',e=>{ const row=e.target.closest('.sb-item'); if(row && !e.target.closest('.more')) renameItem(wsItem(row.dataset.id)); });
 
-$('#sbNew').addEventListener('click',()=>{ if(appMode==='map') newMap(); else if(appMode==='est') estAbrirRegistro({}); else newDocument(); });
+$('#sbNew').addEventListener('click',()=>{ if(appMode==='map') newMap(); else if(appMode==='est') estAbrirRegistro({}); else if(appMode==='conc') return; else newDocument(); });
 $('#sbPdf').addEventListener('click',()=>pickPdf('new'));
 $('#sbBtn').addEventListener('click',()=>{ $('#sidebar').classList.toggle('collapsed'); $('#sbBtn').classList.toggle('on',!$('#sidebar').classList.contains('collapsed')); if(appMode==='map') scheduleLayout(); });
 
@@ -175,7 +178,7 @@ async function deleteItem(it){
   }
   let modoLocal=null; try{ modoLocal=localStorage.getItem('mm-modo'); }catch(e){}
   const modo=modoLocal||ws.mode;
-  appMode = modo==='doc' ? 'doc' : modo==='est' ? 'est' : 'map';
+  appMode = modo==='doc' ? 'doc' : modo==='est' ? 'est' : modo==='conc' ? 'conc' : 'map';
   document.body.classList.add('mode-'+appMode);
   document.querySelectorAll('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.mode===appMode));
 
@@ -188,6 +191,8 @@ async function deleteItem(it){
   } else updateDocEmpty();
   renderSidebar();
   if(appMode==='est') estShown();
+  else if(appMode==='conc') concShown();
+  plantaIniciar();                 // Plantinha no topo: carrega os estudos em segundo plano
   const gh=Store.github;
   setStatus({server:'Pronto ✓', github:'GitHub ✓', local:'Pronto (só neste navegador)'}[Store.mode]);
   if(Store.mode==='github') mostrarEstadoSync();

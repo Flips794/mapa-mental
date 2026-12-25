@@ -653,3 +653,115 @@ header{padding-top:env(safe-area-inset-top);height:calc(46px + env(safe-area-ins
   .page:last-child{break-after:auto;page-break-after:auto}
   .ov{border-color:transparent!important;background:transparent!important}
 }
+
+/* =========================================================
+   Tema escuro em tudo (25/12/2026): folhas de documento e PDFs
+   também ficam escuras. Inverte a página inteira (texto, cores e
+   PDF) e desfaz a inversão nas imagens, como um "modo leitura".
+   A exportação em PDF continua normal (branca).
+   ========================================================= */
+#themeBtn{display:none!important}
+html[data-theme=dark] .page{filter:invert(.9) hue-rotate(180deg);box-shadow:0 1px 3px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35)}
+html[data-theme=dark] .page img,html[data-theme=dark] .page video{filter:invert(1) hue-rotate(180deg)}
+
+/* modo Concursos */
+body.mode-conc .map-only,body.mode-conc .doc-only{display:none!important}
+body:not(.mode-conc) .conc-only{display:none!important}
+body.mode-conc #sbNew{display:none}
+#concView{flex:1;min-width:0;min-height:0;overflow:auto;background:var(--bg)}
+
+/* botão da Plantinha no topo */
+.planta-btn{gap:3px;font-size:15px;width:auto;padding:0 7px}
+.planta-btn .pl-pct{font-size:11px;font-weight:700;color:var(--muted)}
+.planta-btn.sede .pl-pct{color:#f59e0b}
+
+/* cartão e aba da Plantinha */
+.pl-card{display:flex;gap:14px;align-items:stretch;border:1px solid var(--line);border-radius:14px;padding:10px;background:radial-gradient(120% 120% at 70% 0%,#1b2a3a 0%,#121820 60%,#0f1318 100%);color:#e6e8eb}
+.pl-card .pl-canvas{flex:0 0 46%;max-width:430px;height:250px;cursor:pointer;touch-action:pan-y}
+.pl-card.grande .pl-canvas{flex:1 1 60%;max-width:none;height:min(52vh,430px)}
+.pl-card .pl-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;justify-content:center}
+.pl-titulo{font-size:17px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pl-saude{font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:#1f3b2a;color:#86efac}
+.pl-saude.s-sede{background:#3a2e0b;color:#fde68a}.pl-saude.s-mal{background:#3b1f22;color:#fca5a5}
+.pl-desc,.pl-sub{font-size:12.5px;color:#9aa3b2}
+.pl-frase{font-size:13px;font-style:italic;color:#c7d2fe}
+.pl-linha{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;font-size:12.5px}
+.pl-linha span{color:#9aa3b2;white-space:nowrap}
+.pl-barra{height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+.pl-barra i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#22c55e,#a3e635)}
+.pl-barra.estagio i{background:linear-gradient(90deg,#6366f1,#22d3ee)}
+.pl-barra.tempo i{background:linear-gradient(90deg,#f59e0b,#ef4444)}
+.pl-subabas{margin:2px 0}
+.pl-grafico{display:flex;gap:3px;align-items:flex-end;height:110px;padding:8px 10px}
+.pl-grafico .pl-dia{flex:1;height:100%;display:flex;align-items:flex-end;background:rgba(255,255,255,.03);border-radius:4px}
+.pl-grafico .pl-dia i{display:block;width:100%;border-radius:4px;background:#475569}
+.pl-dia.st-bom i,.pl-legenda i.st-bom{background:#22c55e}
+.pl-dia.st-parcial i,.pl-dia.st-hoje i,.pl-legenda i.st-parcial{background:#eab308}
+.pl-dia.st-fraco i,.pl-legenda i.st-fraco{background:#ef4444}
+.pl-dia.st-folga i,.pl-legenda i.st-folga{background:#38bdf8}
+.pl-legenda{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:11.5px;color:var(--muted);padding:2px 10px 6px}
+.pl-legenda i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-left:6px}
+.pl-legenda.cal{padding:6px 2px}
+.pl-jornada{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px;padding:4px 8px}
+.pl-etapa{border:1px solid var(--line);border-radius:9px;padding:7px 9px;display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--muted)}
+.pl-etapa b{font-size:13px;color:var(--ink)}.pl-etapa.ok b{color:#86efac}.pl-etapa.atual{border-color:#22c55e;background:rgba(34,197,94,.07)}
+.pl-form input:not([type=checkbox]):not([type=radio]),.pl-form textarea,.pl-form select{width:100%}
+.pl-form .est-row label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted)}
+.pl-meta{display:flex;gap:10px;align-items:center;padding:8px 10px;border-top:1px solid var(--line)}
+.pl-meta:first-of-type{border-top:0}
+.pl-meta-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.pl-meta-txt span,.pl-meta-txt small{font-size:12px;color:var(--muted)}
+.pl-meta.feita b{text-decoration:line-through;color:var(--muted)}
+.pl-meta.vencida span{color:#f87171}
+.pl-chk{width:24px;height:24px;flex:0 0 auto;border-radius:7px;border:1.5px solid #22c55e;background:transparent;color:#22c55e;cursor:pointer;font-weight:700}
+.pl-meta.feita .pl-chk{background:#22c55e;color:#0b1a10}
+.pl-dia-modal{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:8px;font-size:13px;background:rgba(34,197,94,.06)}
+.est-cal-dia.pl-bom{box-shadow:inset 0 -3px 0 #22c55e}
+.est-cal-dia.pl-parcial,.est-cal-dia.pl-hoje{box-shadow:inset 0 -3px 0 #eab308}
+.est-cal-dia.pl-fraco,.est-cal-dia.pl-vazio{box-shadow:inset 0 -3px 0 rgba(239,68,68,.75)}
+.est-cal-dia.pl-folga{box-shadow:inset 0 -3px 0 #38bdf8}
+.mk.meta{background:rgba(99,102,241,.18);color:#c7d2fe}.mk.meta.feita{background:rgba(34,197,94,.18);color:#86efac}
+@media (max-width:760px){
+  .pl-card{flex-direction:column}
+  .pl-card .pl-canvas,.pl-card.grande .pl-canvas{flex:none;max-width:none;width:100%;height:230px}
+  .pl-card.grande .pl-canvas{height:300px}
+}
+
+/* aba Concursos */
+.cc{max-width:1200px;margin:0 auto;padding:16px 16px 60px}
+.cc h1{margin:0;font-size:20px}.cc h2{margin:24px 0 10px;font-size:17px}.cc h2 small{color:var(--muted);font-weight:400;font-size:13px}
+.cc-head{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.cc-mut{color:var(--muted);font-size:12.5px}
+.cc-demo{background:#3a2e0b;color:#fde68a;border:1px solid #5c4813;padding:8px 12px;border-radius:8px;margin-bottom:12px;font-weight:600}
+.cc-stats{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.cc-stat{flex:1;min-width:140px;border-radius:10px;padding:10px 12px;border:1px solid var(--line);border-left:6px solid var(--c);background:var(--cb);font-size:13px}
+.cc-stat b{display:block;font-size:26px;color:var(--c);line-height:1.1}
+.s-aberta{--c:#3fb950;--cb:#12261a}.s-edital{--c:#58a6ff;--cb:#0f2237}.s-banca,.s-autorizado{--c:#d29922;--cb:#2a2108}.s-sem_info,.s-encerrada{--c:#8b949e;--cb:#1c2128}
+.cc-filtros{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.cc-filtros input,.cc-filtros select{height:30px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);padding:0 10px}
+.cc-chip{cursor:pointer;border:1px solid var(--c,var(--line));background:var(--cb,var(--surface));color:var(--c,var(--ink));padding:4px 11px;border-radius:999px;font-size:12.5px;font-weight:600;user-select:none}
+.cc-chip.off{opacity:.4;background:transparent}
+.cc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+.cc-card{background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:10px;padding:11px 13px;display:flex;flex-direction:column;gap:4px}
+.cc-card.s-sem_info{border-left-style:dashed}.cc-card.s-encerrada{opacity:.75}
+.cc-top{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.cc-pill{background:var(--c);color:#0d1117;border-radius:999px;padding:2px 10px;font-size:11.5px;font-weight:700}
+.cc-uf{border:1px solid var(--line);border-radius:6px;padding:1px 7px;font-size:12px;font-weight:700}
+.cc-card h3{font-size:14.5px;margin:2px 0;line-height:1.3}.cc-card h3 a{color:var(--ink);text-decoration:none}.cc-card h3 a:hover{text-decoration:underline}
+.cc-sal{font-size:18px;font-weight:700;color:var(--c)}.cc-sal small{font-size:12px;color:var(--muted);font-weight:400}
+.cc-card dl{display:grid;grid-template-columns:72px 1fr;gap:3px 8px;margin:4px 0 0;font-size:13px}.cc-card dt{color:var(--muted)}.cc-card dd{margin:0}
+.cc-bd{display:inline-block;border-radius:6px;padding:1px 7px;font-size:11.5px;font-weight:700;margin-left:2px}
+.cc-bd.ok{background:#12261a;color:#3fb950}.cc-bd.urg{background:#3a1618;color:#ff7b72}.cc-bd.warn{background:#2f1d0c;color:#ffa657}
+.cc-bd.mut{background:#1c2128;color:#8b949e}.cc-bd.qi{background:#58a6ff;color:#0d1117}.cc-bd.qs{background:#0f2237;color:#58a6ff}.cc-bd.novo{background:#2f2752;color:#c4b5fd}
+.cc-meta{align-self:flex-start;margin-top:6px}
+.sb-n{font-size:11px;color:var(--muted);padding-right:6px}
+html[data-theme=dark] .page .page-tools,html[data-theme=dark] .page .page-num{filter:invert(1) hue-rotate(180deg)}
+.pl-card.grande .pl-canvas{flex:1 1 auto;min-width:0}
+.pl-card.grande .pl-info{flex:0 0 340px}
+@media (max-width:760px){ .pl-card.grande .pl-info{flex:none} }
+/* topo sem faixa "sombreada" no celular: a barra de status do iPhone fica por cima,
+   e o cabeçalho usa a mesma cor do fundo do app (25/12/2026) */
+html{background:var(--bg)}
+@media(max-width:760px){
+  header{background:var(--bg);border-bottom-color:transparent;box-shadow:none}
+}

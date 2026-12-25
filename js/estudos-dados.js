@@ -7,7 +7,7 @@
 "use strict";
 
 const MENSAIS = ['sessoes', 'planos', 'erros'];
-const UNICOS = ['itens', 'simulados', 'ajustes', 'cronometro', 'indice'];
+const UNICOS = ['itens', 'simulados', 'ajustes', 'cronometro', 'indice', 'plantinha', 'metas'];
 const chave = (tipo, mes) => 'est:' + tipo + (mes ? '-' + mes : '');
 
 function EstDadosCriar(opts){
@@ -186,6 +186,13 @@ function EstDadosCriar(opts){
       return out;
     },
     salvarAjustes: (a) => salvarUnico('ajustes', Object.assign({}, a, { id: 'padrao' })),
+
+    /* Plantinha: ajustes (um registro só) e metas escritas com datas */
+    plantinha: () => { const r = col('est:plantinha').registros.config; return r && !r.excluida ? r : null; },
+    salvarPlantinha: (c) => salvarUnico('plantinha', Object.assign({}, c, { id: 'config' })),
+    metas: () => todas('metas'),
+    salvarMeta: (m) => salvarUnico('metas', m),
+    excluirMeta: (id) => excluirUnico('metas', id),
     criterios(){
       const proprios = todas('simulados').filter(r => r.tipoRegistro === 'criterio');
       return C.CRITERIOS_PADRAO.concat(proprios);

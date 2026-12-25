@@ -6,11 +6,13 @@
    Estratégia: rede primeiro (sempre a versão mais nova quando
    há internet); sem internet, a última versão guardada.
    ========================================================= */
-const CACHE = 'mapa-mental-app-v1';
+const CACHE = 'mapa-mental-app-v2';
 const ESSENCIAIS = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'js/mescla.js', 'js/sincronia.js', 'js/util.js', 'js/map.js', 'js/docs.js', 'js/outline.js',
-  'js/estudos-core.js', 'js/estudos-dados.js', 'js/estudos.js', 'js/app.js',
+  'js/estudos-core.js', 'js/estudos-dados.js', 'js/estudos.js',
+  'js/plantinha-core.js', 'js/plantinha-desenho.js', 'js/plantinha-clima.js', 'js/plantinha.js', 'js/concursos.js',
+  'js/app.js',
   'icons/icone-192.png', 'icons/icone-512.png', 'icons/apple-touch-icon.png',
 ];
 

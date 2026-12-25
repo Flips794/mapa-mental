@@ -1,0 +1,47 @@
+# Atualiza a lista de concursos (aba "Concursos" do Mapa Mental) uma vez por dia.
+# Roda na nuvem do GitHub: o PC não precisa estar ligado.
+name: Atualizar concursos
+
+on:
+  schedule:
+    - cron: "17 9 * * *"      # todo dia às 06:17 (horário de Brasília)
+  workflow_dispatch:          # botão "Run workflow" para rodar na hora
+
+permissions:
+  contents: write
+
+concurrency:
+  group: concursos
+  cancel-in-progress: false
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      TZ: America/Sao_Paulo
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependências
+        run: pip install requests beautifulsoup4
+
+      - name: Buscar concursos
+        run: python concursos/monitor_concursos.py --sem-abrir --json concursos/dados.json
+
+      - name: Salvar se mudou
+        run: |
+          git config user.name "concursos-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add concursos/dados.json concursos/historico_concursos.json
+          if git diff --cached --quiet; then
+            echo "Nada mudou."
+          else
+            git commit -m "Concursos: atualização de $(date +%d/%m/%Y)"
+            git pull --rebase
+            git push
+          fi

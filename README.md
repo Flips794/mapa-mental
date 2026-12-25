@@ -106,8 +106,8 @@ Botão **🤖 IA** (aba Texto): escreva o que quer ("crie um mapa sobre…", "ex
 
 Exportar → **Texto (.md)** gera um arquivo que qualquer IA ou editor lê; Importar aceita `.md`, `.txt` e `.json`.
 
-### 🌙 Tema claro e escuro
-Botão de lua/sol no topo. Na primeira visita segue o tema do sistema.
+### 🌙 Tema escuro
+O app é sempre escuro, inclusive as páginas dos documentos e dos PDFs (as imagens mantêm as cores originais; o PDF exportado continua com fundo branco).
 
 ### 🧠 Mapas mentais
 - Vários mapas, listados na barra lateral esquerda (criar, renomear, duplicar, excluir). O **nome do mapa** é independente do texto dos tópicos centrais das árvores
@@ -141,6 +141,19 @@ Botão **Estudos** no topo. Tudo fica junto com os mapas (no GitHub, em `estudos
 - Editar ou excluir um registro recalcula tudo e guarda as versões anteriores. Sem internet, o registro fica no navegador e sobe sozinho depois; dois aparelhos podem registrar ao mesmo tempo sem perder nada
 - O backup completo (`.json`) inclui os Estudos
 - Pendências e próximas melhorias: [docs/pendencias-estudos.md](docs/pendencias-estudos.md)
+
+### 🌱 Plantinha (dentro de Estudos)
+A antiga Plantinha de Estudos agora mora aqui, com o mesmo desenho e as mesmas regras de crescimento.
+- Cresce com o que você registra em Estudos (tempo, questões, acertos, revisões em dia, metas cumpridas) e murcha nos dias sem estudo
+- Botão 🌱 no topo mostra o estágio e o quanto do dia já foi feito; um toque abre a aba **Plantinha** (Evolução, Metas e Ajustes)
+- **Um calendário só**: o calendário de Estudos mostra as revisões, a saúde da planta em cada dia e as metas com prazo
+- Configuração em `estudos/plantinha.json` e metas em `estudos/metas.json`, no mesmo repositório de dados dos mapas
+- No Windows, a planta também fica na área de trabalho: `PlantinhaEstudos/windows/plantinha_windows.py` (lê os mesmos dados do GitHub)
+
+### 🏛️ Concursos
+Botão **Concursos** no topo: lista de concursos em aberto, com filtros (situação, só química, UF, busca) e o botão **🎯 Virar meta com prazo**, que cria uma meta na Plantinha com a data de fim das inscrições.
+- A lista é atualizada todo dia às 06:17 pelo GitHub Actions (`.github/workflows/concursos.yml`), que roda `concursos/monitor_concursos.py` e salva `concursos/dados.json`
+- Para atualizar na hora: aba **Actions** do repositório → *Atualizar concursos* → *Run workflow*
 
 ## ⌨️ Atalhos do mapa
 

@@ -24,7 +24,7 @@ const PORT = Number(process.env.PORT) || 4580;
 const HOST = process.env.HOST || '127.0.0.1';          // só este computador
 const MAX_BODY = 300 * 1024 * 1024;                     // 300 MB (PDFs grandes)
 const ID = /^[A-Za-z0-9_-]{1,80}$/;
-const STATIC_ROOTS = new Set(['index.html', 'css', 'js', 'vendor', 'README.md', 'icons', 'manifest.webmanifest', 'sw.js']);
+const STATIC_ROOTS = new Set(['index.html', 'css', 'js', 'vendor', 'README.md', 'icons', 'manifest.webmanifest', 'sw.js', 'concursos']);
 const MIME = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.json': 'application/json; charset=utf-8', '.md': 'text/markdown; charset=utf-8', '.svg': 'image/svg+xml',
