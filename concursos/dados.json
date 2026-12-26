@@ -1,14 +1,14 @@
 {
  "versao": 1,
  "demo": false,
- "atualizado": "2026-12-25T06:36-03:00",
+ "atualizado": "2026-12-26T12:42-03:00",
  "contagem": {
-  "aberta": 13,
-  "edital": 5,
-  "banca": 7,
-  "autorizado": 21,
+  "aberta": 16,
+  "edital": 4,
+  "banca": 6,
+  "autorizado": 19,
   "sem_info": 14,
-  "encerrada": 24
+  "encerrada": 25
  },
  "abertos": [
   {
@@ -34,32 +34,6 @@
     {
      "titulo": "Concurso Fundhas SP: edital publicado com 20 vagas - Concursos no Brasil",
      "link": "https://concursosnobrasil.com/concursos/sp/2026/11/27/concurso-fundhas-em-sao-paulo-anuncia-edital-com-20-vagas/"
-    }
-   ]
-  },
-  {
-   "titulo": "IMA - SC abre concurso público com salários de até R$ 12.300,00 - PCI Concursos",
-   "link": "https://www.pciconcursos.com.br/noticias/ima-sc-abre-concurso-publico-com-salarios-de-ate-12300",
-   "uf": "SC",
-   "status": "aberta",
-   "status_rotulo": "Inscrições abertas",
-   "insc_ini": "2026-12-19",
-   "insc_fim": "2027-01-04",
-   "prova_data": "2027-02-14",
-   "remuneracao": [
-    "R$ 12.300,00",
-    "R$ 7.810,00"
-   ],
-   "quimica_industrial": false,
-   "abrange_quimica": true,
-   "perito": false,
-   "novo": false,
-   "noticia": "2026-12-15",
-   "grupo": "PM - Polícias Militares",
-   "extras": [
-    {
-     "titulo": "IMA - SC suspende inscrições do concurso e anuncia reabertura - PCI Concursos",
-     "link": "https://www.pciconcursos.com.br/noticias/ima-sc-suspende-inscricoes-do-concurso-e-anuncia-reabertura"
     }
    ]
   },
@@ -147,6 +121,27 @@
    ]
   },
   {
+   "titulo": "Concurso da PC TO: saíram editais com 452 vagas para nível superior - JC Concursos",
+   "link": "https://jcconcursos.com.br/noticia/concursos/concurso-da-pc-to-sairam-editais-com-452-vagas-para-nivel-superior-147215",
+   "uf": "TO",
+   "status": "aberta",
+   "status_rotulo": "Inscrições abertas",
+   "insc_ini": null,
+   "insc_fim": "2027-01-11",
+   "prova_data": "2027-04-18",
+   "remuneracao": [
+    "R$ 21.901,70",
+    "R$ 17.694,68",
+    "R$ 7.917,97"
+   ],
+   "quimica_industrial": true,
+   "abrange_quimica": true,
+   "perito": true,
+   "novo": false,
+   "noticia": "2026-12-18",
+   "grupo": "Brasil - todos os estados"
+  },
+  {
    "titulo": "Concurso IFG: Sai edital 02/2026 com 63 vagas para professores - Ache Concursos",
    "link": "https://www.acheconcursos.com.br/concursos-goias/edital-ifg-02-2026-concurso-63-vagas-95089",
    "uf": "GO",
@@ -167,6 +162,14 @@
    "noticia": "2026-12-03",
    "grupo": "Brasil - todos os estados",
    "extras": [
+    {
+     "titulo": "Polícia Civil do Estado do Acre (PCAC) e SEAD - AC abrem concurso público com salários de até R$ 19.505,66 - PCI Concursos",
+     "link": "https://www.pciconcursos.com.br/noticias/policia-civil-do-estado-do-acre-pcac-e-sead-ac-abrem-concurso-publico-com-salarios-de-ate-19505"
+    },
+    {
+     "titulo": "IFG abre concurso com 63 vagas para professores e salários de até R$ 13,7 mil em Goiás",
+     "link": "https://diariodegoias.com.br/ifg-abre-concurso-com-63-vagas-para-professores-e-salarios-de-ate-r-137-mil-em-goias/560459/"
+    },
     {
      "titulo": "Edital IFG: publicado com 63 vagas para EBTT - Estratégia Concursos",
      "link": "https://concursos.estrategia.com/portal/concurso-ifg-ebtt-edital-publicado/"
@@ -189,11 +192,11 @@
    "status_rotulo": "Inscrições abertas",
    "insc_ini": null,
    "insc_fim": "2027-01-16",
-   "prova_data": "2026-12-24",
+   "prova_data": null,
    "remuneracao": [
-    "R$ 8.340,33",
-    "R$ 7,8 mil",
-    "R$ 6.157,29"
+    "R$ 23.336,60",
+    "R$ 17 mil",
+    "R$ 8.340,33"
    ],
    "quimica_industrial": true,
    "abrange_quimica": true,
@@ -240,11 +243,41 @@
    "perito": true,
    "novo": false,
    "noticia": "2026-12-18",
-   "grupo": "PCMG - Polícia Civil de MG"
+   "grupo": "PCMG - Polícia Civil de MG",
+   "extras": [
+    {
+     "titulo": "Polícia Civil do Estado do Tocantins (PCTO) abre 452 vagas para nível superior - PCI Concursos",
+     "link": "https://www.pciconcursos.com.br/noticias/policia-civil-do-estado-do-tocantins-pcto-abre-452-vagas-para-nivel-superior"
+    },
+    {
+     "titulo": "Edital PC TO publicado: 452 vagas e até R$ 21,9 mil! Confira - Blog Gran Cursos Online",
+     "link": "https://blog.grancursosonline.com.br/concurso-pc-to-edital-publicado-2026/"
+    }
+   ]
   },
   {
-   "titulo": "Notícias - Secretaria da Educação do Estado de São Paulo",
+   "titulo": "Notícias - Secretaria da Educação do Estado de SP",
    "link": "https://www.educacao.sp.gov.br/educacao/noticias/educacao-abre-concurso-para-professores",
+   "uf": "SP",
+   "status": "aberta",
+   "status_rotulo": "Inscrições abertas",
+   "insc_ini": "2026-11-26",
+   "insc_fim": "2027-02-15",
+   "prova_data": "2027-04-25",
+   "remuneracao": [
+    "R$ 5.565,00",
+    "R$ 3.478,13"
+   ],
+   "quimica_industrial": false,
+   "abrange_quimica": true,
+   "perito": false,
+   "novo": false,
+   "noticia": "2026-11-19",
+   "grupo": "PM - Polícias Militares"
+  },
+  {
+   "titulo": "Educação de SP abre concurso público para 5.000 vagas de professores - agenciasp.sp.gov.br",
+   "link": "https://www.agenciasp.sp.gov.br/educacao/educacao-de-sp-abre-concurso-publico-para-5-000-vagas-de-professores/",
    "uf": "SP",
    "status": "aberta",
    "status_rotulo": "Inscrições abertas",
@@ -263,20 +296,8 @@
    "grupo": "PM - Polícias Militares",
    "extras": [
     {
-     "titulo": "Educação de SP abre concurso público para 5.000 vagas de professores - agenciasp.sp.gov.br",
-     "link": "https://www.agenciasp.sp.gov.br/educacao/educacao-de-sp-abre-concurso-publico-para-5-000-vagas-de-professores/"
-    },
-    {
-     "titulo": "Edital SEE SP 2026: inscrições abertas! São 5 mil vagas - Estratégia Concursos",
-     "link": "https://concursos.estrategia.com/portal/concurso-see-sp-2026-edital-publicado/"
-    },
-    {
-     "titulo": "SEDUC – SP abre Concurso Público com 5 mil vagas para Professores em todo o Estado - PEBSP",
-     "link": "https://www.pebsp.com/seduc-sp-abre-concurso-publico-com-5-mil-vagas-para-professores-em-todo-o-estado/"
-    },
-    {
-     "titulo": "UNICAMP, USP e UNESP abrem novos concursos para professores; veja editais",
-     "link": "https://www.acheconcursos.com.br/noticias/unicamp-usp-e-unesp-abrem-novos-concursos-para-professores-veja-editais-95418"
+     "titulo": "Seduc-SP abre 5 mil vagas para professor com salários de até R$ 5,5 mil; inscrições até 15 de fevereiro",
+     "link": "https://www.portaldoholanda.com.br/concursos/seduc-sp-abre-5-mil-vagas-para-professor-com-salarios-de-ate-r-55-mil-inscricoes-ate-15-de-fevereiro"
     }
    ]
   },
@@ -366,6 +387,54 @@
    "grupo": "PF - Polícia Federal"
   },
   {
+   "titulo": "USP - IQSC São Carlos - SP abre concurso público para professor titular com salário de R$ 25.261,98",
+   "link": "https://www.pciconcursos.com.br/noticias/usp-iqsc-sao-carlos-sp-abre-concurso-publico-para-professor-titular-com-salario-de-25261",
+   "uf": "SP",
+   "status": "aberta",
+   "status_rotulo": "Inscrições abertas",
+   "insc_ini": "2026-12-17",
+   "insc_fim": "2027-06-15",
+   "prova_data": null,
+   "remuneracao": [
+    "R$ 25.261,98"
+   ],
+   "quimica_industrial": false,
+   "abrange_quimica": true,
+   "perito": false,
+   "novo": true,
+   "noticia": "2026-12-26",
+   "grupo": "Brasil - todos os estados",
+   "extras": [
+    {
+     "titulo": "Instituto de Química de São Carlos da USP retifica concurso para professor titular - Qconcursos Folha Dirigida",
+     "link": "https://folha.qconcursos.com/n/instituto-de-quimica-de-sao-carlos-da-usp-retifica-concurso-para-professor-titular"
+    }
+   ]
+  },
+  {
+   "titulo": "Concurso PC MG: nova seleção é confirmada para oferta de 3 mil vagas - JC Concursos",
+   "link": "https://jcconcursos.com.br/noticia/concursos/concurso-pc-mg-nova-selecao-e-confirmada-para-oferta-de-3-mil-vagas-145882",
+   "uf": "MG",
+   "status": "aberta",
+   "status_rotulo": "Inscrições abertas",
+   "insc_ini": null,
+   "insc_fim": "2029-12-31",
+   "prova_data": "2029-12-31",
+   "remuneracao": [],
+   "quimica_industrial": false,
+   "abrange_quimica": true,
+   "perito": true,
+   "novo": false,
+   "noticia": "2026-10-07",
+   "grupo": "PCMG - Polícia Civil de MG",
+   "extras": [
+    {
+     "titulo": "Concurso PC MG: seleção para 3 mil vagas segue em fase de escolha da banca - JC Concursos",
+     "link": "https://jcconcursos.com.br/noticia/concursos/concurso-pc-mg-selecao-para-3-mil-vagas-segue-em-fase-de-escolha-da-banca-146309"
+    }
+   ]
+  },
+  {
    "titulo": "Concurso CETESB: inscrições abertas para 107 vagas; participe - Estratégia Concursos",
    "link": "https://concursos.estrategia.com/portal/concurso-cetesb-2026-inscricoes-abertas/",
    "uf": "",
@@ -392,27 +461,6 @@
    "nome": "PF - Polícia Federal",
    "site_oficial": "https://www.gov.br/pf/pt-br/assuntos/concursos",
    "itens": [
-    {
-     "titulo": "Confira lista com 49 concursos abertos e 46.685 vagas em todo o país",
-     "link": "https://www.correiobraziliense.com.br/euestudante/concursos/2026/11/7545825-confira-lista-com-49-concursos-abertos-e-46-685-vagas-em-todo-o-pais.html",
-     "uf": "BR",
-     "status": "aberta",
-     "status_rotulo": "Inscrições abertas",
-     "insc_ini": null,
-     "insc_fim": "2027-01-11",
-     "prova_data": null,
-     "remuneracao": [
-      "R$ 18.950,52",
-      "R$ 16.030,94",
-      "R$ 14.972,56"
-     ],
-     "quimica_industrial": false,
-     "abrange_quimica": false,
-     "perito": false,
-     "novo": false,
-     "noticia": "2026-11-28",
-     "grupo": "PF - Polícia Federal"
-    },
     {
      "titulo": "Concurso PCDF Perito Criminal: 315 vagas autorizadas! Veja - Blog Gran Cursos Online",
      "link": "https://blog.grancursosonline.com.br/concurso-pcdf-perito-criminal/",
@@ -492,6 +540,26 @@
      "novo": false,
      "noticia": "2026-12-23",
      "grupo": "PF - Polícia Federal"
+    },
+    {
+     "titulo": "Concurso PF: diretor-geral espera novo edital em 2027",
+     "link": "https://contilnetnoticias.com.br/editais-concursos/concurso-pf-diretor-geral-espera-novo-edital-em-2027/",
+     "uf": "BR",
+     "status": "autorizado",
+     "status_rotulo": "Autorizado / previsto",
+     "insc_ini": "2025-06-17",
+     "insc_fim": "2027-05-26",
+     "prova_data": "2026-07-27",
+     "remuneracao": [
+      "R$ 26,8 mil",
+      "R$ 14,1 mil"
+     ],
+     "quimica_industrial": false,
+     "abrange_quimica": false,
+     "perito": true,
+     "novo": false,
+     "noticia": "2026-12-23",
+     "grupo": "PF - Polícia Federal"
     }
    ]
   },
@@ -500,11 +568,38 @@
    "site_oficial": "https://www.pcdf.df.gov.br/",
    "itens": [
     {
-     "titulo": "CESPE PCDF: concurso da Polícia Civil do DF",
-     "link": "https://blog.grancursosonline.com.br/cespe-pcdf/",
+     "titulo": "Concursos DF 2027: confira os editais abertos e previstos - Blog Gran Cursos Online",
+     "link": "https://blog.grancursosonline.com.br/concursos-distrito-federal-df/",
      "uf": "DF",
-     "status": "sem_info",
-     "status_rotulo": "Sem informação clara",
+     "status": "aberta",
+     "status_rotulo": "Inscrições abertas",
+     "insc_ini": "2026-12-21",
+     "insc_fim": "2027-02-04",
+     "prova_data": null,
+     "remuneracao": [
+      "R$ 29.119,71",
+      "R$ 22.921,71",
+      "R$ 18.950,52"
+     ],
+     "quimica_industrial": false,
+     "abrange_quimica": false,
+     "perito": false,
+     "novo": false,
+     "noticia": "2026-12-21",
+     "grupo": "PCDF - Polícia Civil do DF",
+     "extras": [
+      {
+       "titulo": "Concursos Policiais 2026 e 2027: confira editais abertos e previstos! - Blog Gran Cursos Online",
+       "link": "https://blog.grancursosonline.com.br/concursos-policiais/"
+      }
+     ]
+    },
+    {
+     "titulo": "Concursos Polícia Civil: confira as próximas oportunidades! - Estratégia Concursos",
+     "link": "https://concursos.estrategia.com/portal/concursos-policia-civil/",
+     "uf": "DF",
+     "status": "banca",
+     "status_rotulo": "Banca definida",
      "insc_ini": null,
      "insc_fim": null,
      "prova_data": null,
@@ -514,17 +609,11 @@
       "R$ 22.612,42"
      ],
      "quimica_industrial": false,
-     "abrange_quimica": true,
+     "abrange_quimica": false,
      "perito": true,
      "novo": false,
-     "noticia": "2026-09-30",
-     "grupo": "PCDF - Polícia Civil do DF",
-     "extras": [
-      {
-       "titulo": "Concursos Polícia Civil: confira as próximas oportunidades! - Estratégia Concursos",
-       "link": "https://concursos.estrategia.com/portal/concursos-policia-civil/"
-      }
-     ]
+     "noticia": "2026-12-17",
+     "grupo": "PCDF - Polícia Civil do DF"
     },
     {
      "titulo": "Concursos Centro-Oeste: vagas, editais e últimas notícias! - Estratégia Concursos",
@@ -609,26 +698,6 @@
      "novo": false,
      "noticia": "2026-10-29",
      "grupo": "PCDF - Polícia Civil do DF"
-    },
-    {
-     "titulo": "Concursos Policiais 2026 e 2027: confira editais abertos e previstos! - Blog Gran Cursos Online",
-     "link": "https://blog.grancursosonline.com.br/concursos-policiais/",
-     "uf": "DF",
-     "status": "autorizado",
-     "status_rotulo": "Autorizado / previsto",
-     "insc_ini": null,
-     "insc_fim": null,
-     "prova_data": null,
-     "remuneracao": [
-      "R$ 26 mil",
-      "R$ 5 mil"
-     ],
-     "quimica_industrial": false,
-     "abrange_quimica": false,
-     "perito": false,
-     "novo": false,
-     "noticia": "2026-12-07",
-     "grupo": "PCDF - Polícia Civil do DF"
     }
    ]
   },
@@ -636,6 +705,41 @@
    "nome": "PCMG - Polícia Civil de MG",
    "site_oficial": "https://www.policiacivil.mg.gov.br/",
    "itens": [
+    {
+     "titulo": "Concurso PC MG: nova seleção é confirmada para oferta de 3 mil vagas - JC Concursos",
+     "link": "https://jcconcursos.com.br/noticia/concursos/concurso-pc-mg-nova-selecao-e-confirmada-para-oferta-de-3-mil-vagas-145882",
+     "uf": "MG",
+     "status": "aberta",
+     "status_rotulo": "Inscrições abertas",
+     "insc_ini": null,
+     "insc_fim": "2029-12-31",
+     "prova_data": "2029-12-31",
+     "remuneracao": [],
+     "quimica_industrial": false,
+     "abrange_quimica": true,
+     "perito": true,
+     "novo": false,
+     "noticia": "2026-10-07",
+     "grupo": "PCMG - Polícia Civil de MG",
+     "extras": [
+      {
+       "titulo": "Concurso PC MG: seleção para 3 mil vagas segue em fase de escolha da banca - JC Concursos",
+       "link": "https://jcconcursos.com.br/noticia/concursos/concurso-pc-mg-selecao-para-3-mil-vagas-segue-em-fase-de-escolha-da-banca-146309"
+      },
+      {
+       "titulo": "Concurso PC MG: veja possível distribuição de 3 mil vagas para próxima seleção - JC Concursos",
+       "link": "https://jcconcursos.com.br/noticia/concursos/concurso-pc-mg-veja-possivel-distribuicao-de-3-mil-vagas-para-proxima-selecao-146779"
+      },
+      {
+       "titulo": "Concurso PC MG: novo edital para 3 mil vagas deve ser publicado até o início de 2027 - JC Concursos",
+       "link": "https://jcconcursos.com.br/noticia/concursos/concurso-pc-mg-edital-para-3-mil-vagas-ate-o-inicio-de-2027-146767"
+      },
+      {
+       "titulo": "Concurso PC MG: novo edital para 3 ml vagas sai até dezembro, confirma corporação - JC Concursos",
+       "link": "https://jcconcursos.com.br/noticia/concursos/concurso-pc-mg-novo-edital-para-3-ml-vagas-sai-ate-dezembro-confirma-corporacao-145935"
+      }
+     ]
+    },
     {
      "titulo": "Edital PC TO 2027 publicado! 452 vagas e até R$ 21,9 mil! - Estratégia Concursos",
      "link": "https://concursos.estrategia.com/portal/concurso-pc-to-2027-edital-publicado/",
@@ -655,13 +759,7 @@
      "perito": true,
      "novo": false,
      "noticia": "2026-12-18",
-     "grupo": "PCMG - Polícia Civil de MG",
-     "extras": [
-      {
-       "titulo": "Governo do Tocantins publica edital de concurso da Polícia Civil com 452 vagas e salários de até R$ 21,9 mil",
-       "link": "https://tocantins.jornalopcao.com.br/noticias/governo-do-tocantins-publica-edital-de-concurso-da-policia-civil-com-452-vagas-e-salarios-de-ate-r-219-mil-606948/"
-      }
-     ]
+     "grupo": "PCMG - Polícia Civil de MG"
     },
     {
      "titulo": "Concursos policiais têm vagas previstas e salários de até R$ 25 mil em 2027",
@@ -673,8 +771,6 @@
      "insc_fim": null,
      "prova_data": null,
      "remuneracao": [
-      "R$ 25.259,62",
-      "R$ 25,2 mil",
       "R$ 25 mil"
      ],
      "quimica_industrial": false,
@@ -685,55 +781,24 @@
      "grupo": "PCMG - Polícia Civil de MG"
     },
     {
-     "titulo": "Concurso PC MG: veja possível distribuição de 3 mil vagas para próxima seleção - JC Concursos",
-     "link": "https://jcconcursos.com.br/noticia/concursos/concurso-pc-mg-veja-possivel-distribuicao-de-3-mil-vagas-para-proxima-selecao-146779",
+     "titulo": "Concurso PC MG: documento detalha divisão das 3 mil vagas autorizadas - Direção Concursos",
+     "link": "https://www.direcaoconcursos.com.br/noticias/concurso-pc-mg-3-mil-vagas-autorizadas",
      "uf": "MG",
      "status": "autorizado",
      "status_rotulo": "Autorizado / previsto",
-     "insc_ini": null,
-     "insc_fim": "2029-12-31",
-     "prova_data": "2029-12-31",
-     "remuneracao": [],
-     "quimica_industrial": false,
-     "abrange_quimica": true,
-     "perito": true,
-     "novo": false,
-     "noticia": "2026-11-26",
-     "grupo": "PCMG - Polícia Civil de MG",
-     "extras": [
-      {
-       "titulo": "Concurso PC MG: novo edital para 3 ml vagas sai até dezembro, confirma corporação - JC Concursos",
-       "link": "https://jcconcursos.com.br/noticia/concursos/concurso-pc-mg-novo-edital-para-3-ml-vagas-sai-ate-dezembro-confirma-corporacao-145935"
-      },
-      {
-       "titulo": "Concurso PC MG: nova seleção é confirmada para oferta de 3 mil vagas - JC Concursos",
-       "link": "https://jcconcursos.com.br/noticia/concursos/concurso-pc-mg-nova-selecao-e-confirmada-para-oferta-de-3-mil-vagas-145882"
-      },
-      {
-       "titulo": "Concurso PC MG: seleção para 3 mil vagas segue em fase de escolha da banca - JC Concursos",
-       "link": "https://jcconcursos.com.br/noticia/concursos/concurso-pc-mg-selecao-para-3-mil-vagas-segue-em-fase-de-escolha-da-banca-146309"
-      }
-     ]
-    },
-    {
-     "titulo": "Concurso Polícia Civil MG: 3.000 vagas autorizadas! Banca a definir! - Nova Concursos",
-     "link": "https://www.novaconcursos.com.br/portal/concursos/concurso-pc-mg/",
-     "uf": "MG",
-     "status": "autorizado",
-     "status_rotulo": "Autorizado / previsto",
-     "insc_ini": "2026-02-06",
-     "insc_fim": "2027-01-07",
-     "prova_data": "2027-03-29",
+     "insc_ini": "2024-11-19",
+     "insc_fim": "2026-10-21",
+     "prova_data": "2025-01-26",
      "remuneracao": [
       "R$ 14.931,31",
       "R$ 11.547,07",
       "R$ 5.332,62"
      ],
      "quimica_industrial": false,
-     "abrange_quimica": false,
+     "abrange_quimica": true,
      "perito": true,
      "novo": false,
-     "noticia": "2026-10-30",
+     "noticia": "2026-11-26",
      "grupo": "PCMG - Polícia Civil de MG"
     }
    ]
@@ -742,32 +807,6 @@
    "nome": "PM - Polícias Militares",
    "site_oficial": "",
    "itens": [
-    {
-     "titulo": "IMA - SC abre concurso público com salários de até R$ 12.300,00 - PCI Concursos",
-     "link": "https://www.pciconcursos.com.br/noticias/ima-sc-abre-concurso-publico-com-salarios-de-ate-12300",
-     "uf": "SC",
-     "status": "aberta",
-     "status_rotulo": "Inscrições abertas",
-     "insc_ini": "2026-12-19",
-     "insc_fim": "2027-01-04",
-     "prova_data": "2027-02-14",
-     "remuneracao": [
-      "R$ 12.300,00",
-      "R$ 7.810,00"
-     ],
-     "quimica_industrial": false,
-     "abrange_quimica": true,
-     "perito": false,
-     "novo": false,
-     "noticia": "2026-12-15",
-     "grupo": "PM - Polícias Militares",
-     "extras": [
-      {
-       "titulo": "IMA - SC suspende inscrições do concurso e anuncia reabertura - PCI Concursos",
-       "link": "https://www.pciconcursos.com.br/noticias/ima-sc-suspende-inscricoes-do-concurso-e-anuncia-reabertura"
-      }
-     ]
-    },
     {
      "titulo": "Prefeitura de Birigui - SP abre concurso público com salários de até R$ 13.881,85 - PCI Concursos",
      "link": "https://www.pciconcursos.com.br/noticias/prefeitura-de-birigui-sp-abre-concurso-publico-com-salarios-de-ate-13881",
@@ -817,7 +856,27 @@
      ]
     },
     {
-     "titulo": "Notícias - Secretaria da Educação do Estado de São Paulo",
+     "titulo": "Polícia Civil do Estado do Acre (PCAC) e SEAD - AC abrem concurso público com salários de até R$ 19.505,66 - PCI Concursos",
+     "link": "https://www.pciconcursos.com.br/noticias/policia-civil-do-estado-do-acre-pcac-e-sead-ac-abrem-concurso-publico-com-salarios-de-ate-19505",
+     "uf": "AC",
+     "status": "aberta",
+     "status_rotulo": "Inscrições abertas",
+     "insc_ini": "2026-11-11",
+     "insc_fim": "2027-01-14",
+     "prova_data": null,
+     "remuneracao": [
+      "R$ 19.505,66",
+      "R$ 6.342,07"
+     ],
+     "quimica_industrial": false,
+     "abrange_quimica": true,
+     "perito": true,
+     "novo": false,
+     "noticia": "2026-12-15",
+     "grupo": "PM - Polícias Militares"
+    },
+    {
+     "titulo": "Notícias - Secretaria da Educação do Estado de SP",
      "link": "https://www.educacao.sp.gov.br/educacao/noticias/educacao-abre-concurso-para-professores",
      "uf": "SP",
      "status": "aberta",
@@ -834,15 +893,52 @@
      "perito": false,
      "novo": false,
      "noticia": "2026-11-19",
+     "grupo": "PM - Polícias Militares"
+    },
+    {
+     "titulo": "Educação de SP abre concurso público para 5.000 vagas de professores - agenciasp.sp.gov.br",
+     "link": "https://www.agenciasp.sp.gov.br/educacao/educacao-de-sp-abre-concurso-publico-para-5-000-vagas-de-professores/",
+     "uf": "SP",
+     "status": "aberta",
+     "status_rotulo": "Inscrições abertas",
+     "insc_ini": "2026-11-26",
+     "insc_fim": "2027-02-15",
+     "prova_data": "2027-04-25",
+     "remuneracao": [
+      "R$ 5.565,00",
+      "R$ 3.478,13"
+     ],
+     "quimica_industrial": false,
+     "abrange_quimica": true,
+     "perito": false,
+     "novo": false,
+     "noticia": "2026-11-19",
+     "grupo": "PM - Polícias Militares"
+    },
+    {
+     "titulo": "Polícia Civil do Estado do Tocantins (PCTO) abre 452 vagas para nível superior - PCI Concursos",
+     "link": "https://www.pciconcursos.com.br/noticias/policia-civil-do-estado-do-tocantins-pcto-abre-452-vagas-para-nivel-superior",
+     "uf": "TO",
+     "status": "edital",
+     "status_rotulo": "Edital publicado",
+     "insc_ini": "2027-01-11",
+     "insc_fim": "2027-02-01",
+     "prova_data": "2027-04-18",
+     "remuneracao": [
+      "R$ 21.901,70",
+      "R$ 17.694,68",
+      "R$ 7.917,97"
+     ],
+     "quimica_industrial": true,
+     "abrange_quimica": true,
+     "perito": true,
+     "novo": false,
+     "noticia": "2026-12-18",
      "grupo": "PM - Polícias Militares",
      "extras": [
       {
-       "titulo": "Educação de SP abre concurso público para 5.000 vagas de professores - agenciasp.sp.gov.br",
-       "link": "https://www.agenciasp.sp.gov.br/educacao/educacao-de-sp-abre-concurso-publico-para-5-000-vagas-de-professores/"
-      },
-      {
-       "titulo": "Edital SEE SP 2026: inscrições abertas! São 5 mil vagas - Estratégia Concursos",
-       "link": "https://concursos.estrategia.com/portal/concurso-see-sp-2026-edital-publicado/"
+       "titulo": "Edital PC TO publicado: 452 vagas e até R$ 21,9 mil! Confira - Blog Gran Cursos Online",
+       "link": "https://blog.grancursosonline.com.br/concurso-pc-to-edital-publicado-2026/"
       }
      ]
     }
@@ -883,10 +979,6 @@
       {
        "titulo": "Concurso SEE SP: edital em breve para 5 mil vagas de professor em diversas áreas - JC Concursos",
        "link": "https://jcconcursos.com.br/noticia/concursos/concurso-see-sp-edital-em-breve-para-5-mil-vagas-de-professor-146240"
-      },
-      {
-       "titulo": "Governo SP abre 2 concursos na área ambiental para 297 vagas de até R$ 12 mil - Ache Concursos",
-       "link": "https://www.acheconcursos.com.br/noticias/governo-sp-abre-2-concursos-na-area-ambiental-para-297-vagas-de-ate-r-12-mil-94553"
       }
      ]
     },
@@ -933,6 +1025,27 @@
      "grupo": "Brasil - todos os estados"
     },
     {
+     "titulo": "Concurso da PC TO: saíram editais com 452 vagas para nível superior - JC Concursos",
+     "link": "https://jcconcursos.com.br/noticia/concursos/concurso-da-pc-to-sairam-editais-com-452-vagas-para-nivel-superior-147215",
+     "uf": "TO",
+     "status": "aberta",
+     "status_rotulo": "Inscrições abertas",
+     "insc_ini": null,
+     "insc_fim": "2027-01-11",
+     "prova_data": "2027-04-18",
+     "remuneracao": [
+      "R$ 21.901,70",
+      "R$ 17.694,68",
+      "R$ 7.917,97"
+     ],
+     "quimica_industrial": true,
+     "abrange_quimica": true,
+     "perito": true,
+     "novo": false,
+     "noticia": "2026-12-18",
+     "grupo": "Brasil - todos os estados"
+    },
+    {
      "titulo": "Concurso IFG: Sai edital 02/2026 com 63 vagas para professores - Ache Concursos",
      "link": "https://www.acheconcursos.com.br/concursos-goias/edital-ifg-02-2026-concurso-63-vagas-95089",
      "uf": "GO",
@@ -953,6 +1066,10 @@
      "noticia": "2026-12-03",
      "grupo": "Brasil - todos os estados",
      "extras": [
+      {
+       "titulo": "IFG abre concurso com 63 vagas para professores e salários de até R$ 13,7 mil em Goiás",
+       "link": "https://diariodegoias.com.br/ifg-abre-concurso-com-63-vagas-para-professores-e-salarios-de-ate-r-137-mil-em-goias/560459/"
+      },
       {
        "titulo": "Edital IFG: publicado com 63 vagas para EBTT - Estratégia Concursos",
        "link": "https://concursos.estrategia.com/portal/concurso-ifg-ebtt-edital-publicado/"
@@ -983,11 +1100,11 @@
      "status_rotulo": "Inscrições abertas",
      "insc_ini": null,
      "insc_fim": "2027-01-16",
-     "prova_data": "2026-12-24",
+     "prova_data": null,
      "remuneracao": [
-      "R$ 8.340,33",
-      "R$ 7,8 mil",
-      "R$ 6.157,29"
+      "R$ 23.336,60",
+      "R$ 17 mil",
+      "R$ 8.340,33"
      ],
      "quimica_industrial": true,
      "abrange_quimica": true,
@@ -1003,13 +1120,65 @@
      ]
     },
     {
-     "titulo": "UNESP abre concurso para professor titular em São José do Rio Preto - SP - PCI Concursos",
-     "link": "https://www.pciconcursos.com.br/noticias/unesp-abre-concurso-para-professor-titular-em-sao-jose-do-rio-preto-sp",
+     "titulo": "Governo SP abre 2 concursos na área ambiental para 297 vagas de até R$ 12 mil - Ache Concursos",
+     "link": "https://www.acheconcursos.com.br/noticias/governo-sp-abre-2-concursos-na-area-ambiental-para-297-vagas-de-ate-r-12-mil-94553",
      "uf": "SP",
      "status": "aberta",
      "status_rotulo": "Inscrições abertas",
      "insc_ini": "2026-10-26",
-     "insc_fim": "2027-01-25",
+     "insc_fim": null,
+     "prova_data": "2027-02-21",
+     "remuneracao": [
+      "R$ 12.070",
+      "R$ 12.070,00",
+      "R$ 12.023,52"
+     ],
+     "quimica_industrial": false,
+     "abrange_quimica": true,
+     "perito": false,
+     "novo": false,
+     "noticia": "2026-11-11",
+     "grupo": "Brasil - todos os estados",
+     "extras": [
+      {
+       "titulo": "UNESP abre concurso para professor titular em São José do Rio Preto - SP - PCI Concursos",
+       "link": "https://www.pciconcursos.com.br/noticias/unesp-abre-concurso-para-professor-titular-em-sao-jose-do-rio-preto-sp"
+      },
+      {
+       "titulo": "Unesp abre concurso para 1 vaga de professor substituto - Qconcursos Folha Dirigida",
+       "link": "https://folha.qconcursos.com/n/unesp-abre-concurso-para-1-vaga-de-professor-substituto"
+      }
+     ]
+    },
+    {
+     "titulo": "Seduc-SP abre 5 mil vagas para professor com salários de até R$ 5,5 mil; inscrições até 15 de fevereiro",
+     "link": "https://www.portaldoholanda.com.br/concursos/seduc-sp-abre-5-mil-vagas-para-professor-com-salarios-de-ate-r-55-mil-inscricoes-ate-15-de-fevereiro",
+     "uf": "SP",
+     "status": "aberta",
+     "status_rotulo": "Inscrições abertas",
+     "insc_ini": null,
+     "insc_fim": "2027-02-15",
+     "prova_data": "2027-04-25",
+     "remuneracao": [
+      "R$ 27,6 mil",
+      "R$ 18,9 mil",
+      "R$ 12,7 mil"
+     ],
+     "quimica_industrial": false,
+     "abrange_quimica": true,
+     "perito": false,
+     "novo": true,
+     "noticia": "2026-12-25",
+     "grupo": "Brasil - todos os estados"
+    },
+    {
+     "titulo": "Universidade de São Paulo abre concurso para professor titular na área de Química Geral - Qconcursos Folha Dirigida",
+     "link": "https://folha.qconcursos.com/n/universidade-de-sao-paulo-abre-concurso-para-professor-titular-na-area-de-quimica-geral",
+     "uf": "SP",
+     "status": "aberta",
+     "status_rotulo": "Inscrições abertas",
+     "insc_ini": "2026-10-08",
+     "insc_fim": "2027-04-06",
      "prova_data": null,
      "remuneracao": [
       "R$ 25.261,98"
@@ -1018,61 +1187,41 @@
      "abrange_quimica": true,
      "perito": false,
      "novo": false,
-     "noticia": "2026-12-22",
-     "grupo": "Brasil - todos os estados"
-    },
-    {
-     "titulo": "SEDUC – SP abre Concurso Público com 5 mil vagas para Professores em todo o Estado - PEBSP",
-     "link": "https://www.pebsp.com/seduc-sp-abre-concurso-publico-com-5-mil-vagas-para-professores-em-todo-o-estado/",
-     "uf": "SP",
-     "status": "aberta",
-     "status_rotulo": "Inscrições abertas",
-     "insc_ini": "2027-01-18",
-     "insc_fim": "2027-02-15",
-     "prova_data": "2027-04-25",
-     "remuneracao": [
-      "R$ 5.565,00",
-      "R$ 3.478,13"
-     ],
-     "quimica_industrial": false,
-     "abrange_quimica": true,
-     "perito": false,
-     "novo": false,
-     "noticia": "2026-11-21",
+     "noticia": "2026-10-02",
      "grupo": "Brasil - todos os estados",
      "extras": [
       {
-       "titulo": "UNICAMP, USP e UNESP abrem novos concursos para professores; veja editais",
-       "link": "https://www.acheconcursos.com.br/noticias/unicamp-usp-e-unesp-abrem-novos-concursos-para-professores-veja-editais-95418"
+       "titulo": "USP abre vaga para professor titular no Instituto de Química de São Carlos - PCI Concursos",
+       "link": "https://www.pciconcursos.com.br/noticias/usp-abre-vaga-para-professor-titular-no-instituto-de-quimica-de-sao-carlos"
       }
      ]
     },
     {
-     "titulo": "Concurso SAAE de Lençóis Paulista SP: contratada banca para níveis fundamental, médio e superior - JC Concursos",
-     "link": "https://jcconcursos.com.br/noticia/concursos/concurso-saae-de-lencois-paulista-sp-contratada-banca-para-niveis-fundamental-medio-e-superior-146346",
+     "titulo": "USP - IQSC São Carlos - SP abre concurso público para professor titular com salário de R$ 25.261,98",
+     "link": "https://www.pciconcursos.com.br/noticias/usp-iqsc-sao-carlos-sp-abre-concurso-publico-para-professor-titular-com-salario-de-25261",
      "uf": "SP",
      "status": "aberta",
      "status_rotulo": "Inscrições abertas",
-     "insc_ini": "2026-10-08",
-     "insc_fim": null,
-     "prova_data": "2027-10-15",
+     "insc_ini": "2026-12-17",
+     "insc_fim": "2027-06-15",
+     "prova_data": null,
      "remuneracao": [
-      "R$ 108.200,00"
+      "R$ 25.261,98"
      ],
      "quimica_industrial": false,
      "abrange_quimica": true,
      "perito": false,
-     "novo": false,
-     "noticia": "2026-11-03",
+     "novo": true,
+     "noticia": "2026-12-26",
      "grupo": "Brasil - todos os estados",
      "extras": [
       {
-       "titulo": "Universidade de São Paulo abre concurso para professor titular na área de Química Geral - Qconcursos Folha Dirigida",
-       "link": "https://folha.qconcursos.com/n/universidade-de-sao-paulo-abre-concurso-para-professor-titular-na-area-de-quimica-geral"
+       "titulo": "Instituto de Química de São Carlos da USP retifica concurso para professor titular - Qconcursos Folha Dirigida",
+       "link": "https://folha.qconcursos.com/n/instituto-de-quimica-de-sao-carlos-da-usp-retifica-concurso-para-professor-titular"
       },
       {
-       "titulo": "USP abre vaga para professor titular no Instituto de Química de São Carlos - PCI Concursos",
-       "link": "https://www.pciconcursos.com.br/noticias/usp-abre-vaga-para-professor-titular-no-instituto-de-quimica-de-sao-carlos"
+       "titulo": "Concurso Cetesb para 107 vagas terá organização da FCC - Central de Concursos",
+       "link": "https://centraldeconcursos.com.br/noticia/concurso-cetesb-para-107-vagas-tera-organizacao-da-fcc"
       }
      ]
     },
@@ -1106,24 +1255,20 @@
        "link": "https://www.novaconcursos.com.br/portal/concursos/cetesb-sp/"
       },
       {
-       "titulo": "Concurso Cetesb SP: Urgente! Publicados editais para 107 vagas de níveis médio e superior - JC Concursos",
-       "link": "https://jcconcursos.com.br/noticia/concursos/concurso-cetesb-sp-urgente-publicados-editais-para-107-vagas-de-niveis-medio-e-superior-146473"
+       "titulo": "Concurso Cetesb: contrato com FCC é assinado e edital fica iminente - Central de Concursos",
+       "link": "https://centraldeconcursos.com.br/noticia/concurso-cetesb-contrato-com-fcc-e-assinado-e-edital-fica-iminente"
       },
       {
        "titulo": "Concurso Cetesb SP abre inscrições para 107 vagas que pagam até R$ 12 mil - JC Concursos",
        "link": "https://jcconcursos.com.br/noticia/concursos/concurso-cetesb-sp-abre-inscricoes-para-107-vagas-que-pagam-ate-r-12-mil-146548"
       },
       {
-       "titulo": "Concurso Cetesb: contrato com FCC é assinado e edital fica iminente - Central de Concursos",
-       "link": "https://centraldeconcursos.com.br/noticia/concurso-cetesb-contrato-com-fcc-e-assinado-e-edital-fica-iminente"
-      },
-      {
-       "titulo": "Concurso Cetesb para 107 vagas terá organização da FCC - Central de Concursos",
-       "link": "https://centraldeconcursos.com.br/noticia/concurso-cetesb-para-107-vagas-tera-organizacao-da-fcc"
-      },
-      {
        "titulo": "UNESP abre vaga para Professor Substituto de Engenharia Química em Botucatu - SP - PCI Concursos",
        "link": "https://www.pciconcursos.com.br/noticias/unesp-abre-vaga-para-professor-substituto-de-engenharia-quimica-em-botucatu-sp"
+      },
+      {
+       "titulo": "Edital CETESB: inscrições abertas para 107 vagas - Estratégia Concursos",
+       "link": "https://concursos.estrategia.com/portal/concurso-cetesb-2026-edital-publicado/"
       },
       {
        "titulo": "Processo seletivo do IFSP abre inscrições para 80 vagas em 35 cidades - JC Concursos",
@@ -1136,6 +1281,10 @@
       {
        "titulo": "Analista Ambiental – Engenharia Química da CETESB (SP): 1 vaga e R$ 8.971 + piso",
        "link": "https://noticias.meupreparatorio.com.br/concursos/sao-paulo-sp-cetesb-analista-ambiental-engenharia-quimica-1-vaga-salario-e-prova-21-02"
+      },
+      {
+       "titulo": "Concurso Cetesb SP: Urgente! Publicados editais para 107 vagas de níveis médio e superior - JC Concursos",
+       "link": "https://jcconcursos.com.br/noticia/concursos/concurso-cetesb-sp-urgente-publicados-editais-para-107-vagas-de-niveis-medio-e-superior-146473"
       },
       {
        "titulo": "Concurso CETESB 2027: Inscrição é prorrogada até janeiro e provas passam para março - Ache Concursos",
@@ -1203,27 +1352,6 @@
      "quimica_industrial": false,
      "abrange_quimica": true,
      "perito": false,
-     "novo": false,
-     "noticia": "2026-12-16",
-     "grupo": "Brasil - todos os estados"
-    },
-    {
-     "titulo": "Concurso PC TO: edital com 452 vagas sai nesta sexta-feira, 18",
-     "link": "https://folha.qconcursos.com/n/concurso-pc-to-edital-previsao-2026",
-     "uf": "TO",
-     "status": "banca",
-     "status_rotulo": "Banca definida",
-     "insc_ini": "2027-01-11",
-     "insc_fim": "2027-02-01",
-     "prova_data": "2027-04-18",
-     "remuneracao": [
-      "R$21.901,70",
-      "R$17.694,68",
-      "R$7.917,97"
-     ],
-     "quimica_industrial": false,
-     "abrange_quimica": true,
-     "perito": true,
      "novo": false,
      "noticia": "2026-12-16",
      "grupo": "Brasil - todos os estados"
@@ -1298,27 +1426,6 @@
      "grupo": "Brasil - todos os estados"
     },
     {
-     "titulo": "Concurso da PC TO: saíram editais com 452 vagas para nível superior - JC Concursos",
-     "link": "https://jcconcursos.com.br/noticia/concursos/concurso-da-pc-to-sairam-editais-com-452-vagas-para-nivel-superior-147215",
-     "uf": "TO",
-     "status": "autorizado",
-     "status_rotulo": "Autorizado / previsto",
-     "insc_ini": null,
-     "insc_fim": "2027-01-11",
-     "prova_data": "2027-04-18",
-     "remuneracao": [
-      "R$ 21.901,70",
-      "R$ 17.694,68",
-      "R$ 7.917,97"
-     ],
-     "quimica_industrial": true,
-     "abrange_quimica": true,
-     "perito": true,
-     "novo": false,
-     "noticia": "2026-12-18",
-     "grupo": "Brasil - todos os estados"
-    },
-    {
      "titulo": "Concurso INB: sai edital para níveis médio e superior - Qconcursos Folha Dirigida",
      "link": "https://folha.qconcursos.com/n/concurso-inb-edital-2026",
      "uf": "RJ",
@@ -1340,47 +1447,23 @@
      "grupo": "Brasil - todos os estados"
     },
     {
-     "titulo": "Concurso PC AC: edital é retificado; confira - Estratégia Concursos",
-     "link": "https://concursos.estrategia.com/portal/concurso-pc-ac-edital-e-retificado/",
-     "uf": "AC",
+     "titulo": "IFMA tem três seleções abertas, com 12 vagas e cadastro de reserva",
+     "link": "https://agenciasertao.com/concursos/noticias/ifma-tres-selecoes-abertas-12-vagas-cadastro-reserva/",
+     "uf": "MA",
      "status": "autorizado",
      "status_rotulo": "Autorizado / previsto",
      "insc_ini": null,
-     "insc_fim": "2027-01-15",
-     "prova_data": "2027-02-28",
+     "insc_fim": "2027-01-08",
+     "prova_data": null,
      "remuneracao": [
-      "R$ 19.505,66",
-      "R$ 14.629,25",
-      "R$ 6.342,07"
+      "R$ 1.850,00"
      ],
-     "quimica_industrial": true,
+     "quimica_industrial": false,
      "abrange_quimica": true,
-     "perito": true,
+     "perito": false,
      "novo": false,
-     "noticia": "2026-12-15",
-     "grupo": "Brasil - todos os estados",
-     "extras": [
-      {
-       "titulo": "Concurso PC AC: inscrições prorrogadas até janeiro; veja novo cronograma!",
-       "link": "https://www.direcaoconcursos.com.br/noticias/concurso-pc-ac-inscricoes-prorrogadas"
-      },
-      {
-       "titulo": "Concurso PC-AC prorroga inscrições e adia provas para fevereiro",
-       "link": "https://oaltoacre.com/concurso-pc-ac-prorroga-inscricoes-e-adia-provas-para-fevereiro/"
-      },
-      {
-       "titulo": "Pacote para PC-AC (Perito Criminal - Área 6: Química) - 2026 (Pós-Edital)",
-       "link": "https://concursos.estrategia.com/curso/pacote-para-pc-ac-perito-criminal-area-6-quimica-2026-pos-edital/"
-      },
-      {
-       "titulo": "Pacote para PC-AC (Perito Criminal - Área 6: Química) - 2026 (Pós-Edital) + Sistema de Questões",
-       "link": "https://concursos.estrategia.com/curso/pacote-para-pc-ac-perito-criminal-area-6-quimica-2026-pos-edital-sistema-de-questoes/"
-      },
-      {
-       "titulo": "Perito Criminal — Química",
-       "link": "https://agenciasertao.com/concursos/cargo/policia-civil-do-estado-do-acre-edital-001-2026/perito-criminal-quimica/"
-      }
-     ]
+     "noticia": "2026-12-22",
+     "grupo": "Brasil - todos os estados"
     },
     {
      "titulo": "Unicamp - SP abre concurso para professor doutor em Química Geral Teórica",
@@ -1401,27 +1484,6 @@
      "perito": false,
      "novo": false,
      "noticia": "2026-12-23",
-     "grupo": "Brasil - todos os estados"
-    },
-    {
-     "titulo": "Concurso da Saúde do DF: veja o número de vagas por especialidade - Metrópoles",
-     "link": "https://www.metropoles.com/distrito-federal/concurso-da-saude-do-df-veja-o-numero-de-vagas-por-especialidade",
-     "uf": "DF",
-     "status": "autorizado",
-     "status_rotulo": "Autorizado / previsto",
-     "insc_ini": "2027-02-17",
-     "insc_fim": "2027-03-11",
-     "prova_data": "2027-01-25",
-     "remuneracao": [
-      "R$ 14.053,93",
-      "R$ 8.382,78",
-      "R$ 4.191,37"
-     ],
-     "quimica_industrial": false,
-     "abrange_quimica": true,
-     "perito": false,
-     "novo": false,
-     "noticia": "2026-12-16",
      "grupo": "Brasil - todos os estados"
     },
     {
@@ -1461,27 +1523,6 @@
      "grupo": "Brasil - todos os estados"
     },
     {
-     "titulo": "Concurso IBAMA: novos chamamentos em breve! - Estratégia Concursos",
-     "link": "https://concursos.estrategia.com/portal/concurso-ibama/",
-     "uf": "",
-     "status": "autorizado",
-     "status_rotulo": "Autorizado / previsto",
-     "insc_ini": null,
-     "insc_fim": null,
-     "prova_data": null,
-     "remuneracao": [
-      "R$ 9.736,00",
-      "R$ 7.283,05",
-      "R$ 7,2 mil"
-     ],
-     "quimica_industrial": false,
-     "abrange_quimica": true,
-     "perito": false,
-     "novo": false,
-     "noticia": "2026-12-16",
-     "grupo": "Brasil - todos os estados"
-    },
-    {
      "titulo": "CEFET-MG lança três editais para cargo de Professor - Ache Concursos",
      "link": "https://www.acheconcursos.com.br/concursos-minas-gerais/cefet-mg-lanca-tres-editais-professor-94910",
      "uf": "MG",
@@ -1503,6 +1544,23 @@
        "link": "https://www.pciconcursos.com.br/noticias/ufcimg-mg-abre-processos-seletivos-para-o-cargo-de-professor-substituto"
       }
      ]
+    },
+    {
+     "titulo": "Concurso PC AC: edital é retificado; confira - Estratégia Concursos",
+     "link": "https://concursos.estrategia.com/portal/concurso-pc-ac-edital-e-retificado/",
+     "uf": "AC",
+     "status": "sem_info",
+     "status_rotulo": "Sem informação clara",
+     "insc_ini": null,
+     "insc_fim": "2027-01-15",
+     "prova_data": null,
+     "remuneracao": [],
+     "quimica_industrial": true,
+     "abrange_quimica": true,
+     "perito": true,
+     "novo": false,
+     "noticia": "2026-12-15",
+     "grupo": "Brasil - todos os estados"
     },
     {
      "titulo": "UFRN - RN abre processo seletivo para docente com 36 vagas e reserva - PCI Concursos",
@@ -1562,23 +1620,6 @@
      "grupo": "Brasil - todos os estados"
     },
     {
-     "titulo": "Universidade Estadual Paulista Júlio de Mesquita Filho abre concurso com 1 vaga para professor titular em química analítica quantitativa - Qconcursos Folha Dirigida",
-     "link": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxOcHhZZnd0R0J3SVNtTDZobi1yVmI2STB6WHlRVnlrd3k3YXpFNDdfaER4c1pVZ05FNTk2LXUtNERUMEROUHlzWjdRVzBrdC1EZnJFenVUdUxzbU1rNndwSkRvd1dPbFpOYVVpaUp6YWwtY2ZIUjI4bVNFZHR5SzVtYmdJVjJuUzJYeFVvOERPQl96cFIxZ2lXMk9qV3g5ek9JeFN5ZmhIMWVvNzJsV1hpcjJXVWU1empHbm9LZlVkdll1Qm9PSUxnT1Ria3Mtc1dYX19PdkN1N2Z0UnJGUDZmT3h6TUgzQ3o1dW1xTlh4c2c5NHppWFhHTTZ4VQ?oc=5",
-     "uf": "",
-     "status": "sem_info",
-     "status_rotulo": "Sem informação clara",
-     "insc_ini": null,
-     "insc_fim": null,
-     "prova_data": null,
-     "remuneracao": [],
-     "quimica_industrial": false,
-     "abrange_quimica": true,
-     "perito": false,
-     "novo": false,
-     "noticia": "2026-10-08",
-     "grupo": "Brasil - todos os estados"
-    },
-    {
      "titulo": "Universidade Estadual Paulista abre concurso para professor substituto em Engenharia Química - Qconcursos Folha Dirigida",
      "link": "https://folha.qconcursos.com/n/universidade-estadual-paulista-abre-concurso-para-professor-substituto-em-engenharia-quimica",
      "uf": "",
@@ -1591,6 +1632,27 @@
       "R$ 3.511,90",
       "R$ 2.106,04",
       "R$ 2.000,02"
+     ],
+     "quimica_industrial": false,
+     "abrange_quimica": true,
+     "perito": false,
+     "novo": false,
+     "noticia": "2026-10-06",
+     "grupo": "Brasil - todos os estados"
+    },
+    {
+     "titulo": "Concurso Sanep Pelotas: novo edital a caminho! - Estratégia Concursos",
+     "link": "https://concursos.estrategia.com/portal/concurso-sanep-pelotas/",
+     "uf": "RS",
+     "status": "sem_info",
+     "status_rotulo": "Sem informação clara",
+     "insc_ini": null,
+     "insc_fim": null,
+     "prova_data": null,
+     "remuneracao": [
+      "R$ 4.921,03",
+      "R$ 2.637,76",
+      "R$ 1.765,77"
      ],
      "quimica_industrial": false,
      "abrange_quimica": true,
@@ -1620,20 +1682,23 @@
      "grupo": "Brasil - todos os estados"
     },
     {
-     "titulo": "Instituto Federal Catarinense abre concurso para professor substituto de química em Blumenau SC - Qconcursos Folha Dirigida",
-     "link": "https://folha.qconcursos.com/n/instituto-federal-catarinense-abre-concurso-para-professor-substituto-de-quimica-em-blumenau-sc",
-     "uf": "SC",
+     "titulo": "Concurso CAER RR é suspenso pela Justiça Federal! - Estratégia Concursos",
+     "link": "https://concursos.estrategia.com/portal/concurso-caer-rr/",
+     "uf": "RR",
      "status": "sem_info",
      "status_rotulo": "Sem informação clara",
      "insc_ini": null,
      "insc_fim": null,
-     "prova_data": null,
-     "remuneracao": [],
+     "prova_data": "2026-12-06",
+     "remuneracao": [
+      "R$ 4.554,00",
+      "R$ 3.036,00"
+     ],
      "quimica_industrial": false,
      "abrange_quimica": true,
      "perito": false,
      "novo": false,
-     "noticia": "2026-11-23",
+     "noticia": "2026-12-01",
      "grupo": "Brasil - todos os estados"
     },
     {
@@ -1810,68 +1875,55 @@
      "grupo": "Brasil - todos os estados"
     },
     {
-     "titulo": "3 Institutos Federais abrem vagas para contratar professores; Confira detalhes de cada vaga - PEBSP",
-     "link": "https://www.pebsp.com/3-institutos-federais-abrem-vagas-para-contratar-professores-confira-detalhes-de-cada-vaga/",
-     "uf": "",
+     "titulo": "Concurso UFRRJ: Edital abre vagas de R$ 13.288 para Professor - Ache Concursos",
+     "link": "https://www.acheconcursos.com.br/concursos-rio-de-janeiro/concurso-ufrrj-edital-abre-vagas-de-r-13-288-para-professor-94197",
+     "uf": "RJ",
+     "status": "encerrada",
+     "status_rotulo": "Inscrições encerradas",
+     "insc_ini": "2026-10-26",
+     "insc_fim": "2026-11-24",
+     "prova_data": null,
+     "remuneracao": [
+      "R$ 13.288,85",
+      "R$ 13.288",
+      "R$ 1.328,85"
+     ],
+     "quimica_industrial": false,
+     "abrange_quimica": true,
+     "perito": false,
+     "novo": false,
+     "noticia": "2026-10-26",
+     "grupo": "Brasil - todos os estados",
+     "extras": [
+      {
+       "titulo": "UFRRJ tem inscrições abertas para Concurso Público de Professores; Salários até R$ 13 mil - PEBSP",
+       "link": "https://www.pebsp.com/ufrrj-tem-inscricoes-abertas-para-concurso-publico-de-professores-salarios-ate-r-13-mil/"
+      },
+      {
+       "titulo": "Concurso UFRRJ: inscrições abertas para 24 vagas que pagam R$ 13,2 mil - JC Concursos",
+       "link": "https://jcconcursos.com.br/noticia/concursos/concurso-ufrrj-inscricoes-abertas-para-24-vagas-que-pagam-r-132-mil-146275"
+      }
+     ]
+    },
+    {
+     "titulo": "Instituto Federal Catarinense abre concurso para professor substituto de química em Blumenau SC - Qconcursos Folha Dirigida",
+     "link": "https://folha.qconcursos.com/n/instituto-federal-catarinense-abre-concurso-para-professor-substituto-de-quimica-em-blumenau-sc",
+     "uf": "SC",
      "status": "encerrada",
      "status_rotulo": "Inscrições encerradas",
      "insc_ini": null,
-     "insc_fim": "2026-11-17",
-     "prova_data": null,
+     "insc_fim": "2026-11-26",
+     "prova_data": "2026-12-02",
      "remuneracao": [
       "R$ 8.340,33",
-      "R$ 6.157,29",
       "R$ 5.149,74"
      ],
      "quimica_industrial": false,
      "abrange_quimica": true,
      "perito": false,
      "novo": false,
-     "noticia": "2026-11-09",
+     "noticia": "2026-11-23",
      "grupo": "Brasil - todos os estados"
-    },
-    {
-     "titulo": "UFLA abre concurso público para seleção de professor substituto - UFLA - Universidade Federal de Lavras - UFLA - Universidade Federal de Lavras",
-     "link": "https://ufla.br/noticias/institucional/19000-ufla-abre-concurso-publico-para-selecao-de-professor-substituto",
-     "uf": "",
-     "status": "encerrada",
-     "status_rotulo": "Inscrições encerradas",
-     "insc_ini": null,
-     "insc_fim": "2026-11-20",
-     "prova_data": "2026-12-07",
-     "remuneracao": [],
-     "quimica_industrial": false,
-     "abrange_quimica": true,
-     "perito": false,
-     "novo": false,
-     "noticia": "2026-11-06",
-     "grupo": "Brasil - todos os estados"
-    },
-    {
-     "titulo": "UFRRJ tem inscrições abertas para Concurso Público de Professores; Salários até R$ 13 mil - PEBSP",
-     "link": "https://www.pebsp.com/ufrrj-tem-inscricoes-abertas-para-concurso-publico-de-professores-salarios-ate-r-13-mil/",
-     "uf": "RJ",
-     "status": "encerrada",
-     "status_rotulo": "Inscrições encerradas",
-     "insc_ini": null,
-     "insc_fim": "2026-11-24",
-     "prova_data": null,
-     "remuneracao": [
-      "R$ 13.288,85",
-      "R$ 13 mil"
-     ],
-     "quimica_industrial": false,
-     "abrange_quimica": true,
-     "perito": false,
-     "novo": false,
-     "noticia": "2026-11-07",
-     "grupo": "Brasil - todos os estados",
-     "extras": [
-      {
-       "titulo": "Concurso UFRRJ: inscrições abertas para 24 vagas que pagam R$ 13,2 mil - JC Concursos",
-       "link": "https://jcconcursos.com.br/noticia/concursos/concurso-ufrrj-inscricoes-abertas-para-24-vagas-que-pagam-r-132-mil-146275"
-      }
-     ]
     },
     {
      "titulo": "Instituto Federal do Espírito Santo abre concurso para professor substituto de físico-química - Qconcursos Folha Dirigida",
@@ -1895,14 +1947,14 @@
      "grupo": "Brasil - todos os estados"
     },
     {
-     "titulo": "Unesp de Bauru oferece vaga de professor titular - Agência FAPESP",
-     "link": "https://agencia.fapesp.br/unesp-de-bauru-oferece-vaga-de-professor-titular/59617",
+     "titulo": "Universidade Estadual Paulista Júlio de Mesquita Filho abre concurso com 1 vaga para professor titular em química analítica quantitativa - Qconcursos Folha Dirigida",
+     "link": "https://folha.qconcursos.com/n/universidade-estadual-paulista-julio-de-mesquita-filho-abre-concurso-com-1-vaga-para-professor-titular-em-quimica-analitica-quantitativa",
      "uf": "",
      "status": "encerrada",
      "status_rotulo": "Inscrições encerradas",
-     "insc_ini": null,
+     "insc_ini": "2026-10-19",
      "insc_fim": "2026-12-03",
-     "prova_data": null,
+     "prova_data": "2026-12-03",
      "remuneracao": [
       "R$ 25.261,98"
      ],
@@ -1910,8 +1962,14 @@
      "abrange_quimica": true,
      "perito": false,
      "novo": false,
-     "noticia": "2026-11-16",
-     "grupo": "Brasil - todos os estados"
+     "noticia": "2026-10-08",
+     "grupo": "Brasil - todos os estados",
+     "extras": [
+      {
+       "titulo": "Unesp de Bauru oferece vaga de professor titular - Agência FAPESP",
+       "link": "https://agencia.fapesp.br/unesp-de-bauru-oferece-vaga-de-professor-titular/59617"
+      }
+     ]
     },
     {
      "titulo": "IF Goiano – Campus Ipameri abre concurso para professor substituto de química - Qconcursos Folha Dirigida",
@@ -1943,8 +2001,8 @@
      "insc_fim": "2026-12-21",
      "prova_data": "2027-02-14",
      "remuneracao": [
-      "R$ 12,3 mil",
       "R$ 12.300,00",
+      "R$ 12,3 mil",
       "R$ 7.810,00"
      ],
      "quimica_industrial": false,
@@ -1974,24 +2032,24 @@
      "grupo": "Brasil - todos os estados"
     },
     {
-     "titulo": "Concurso Lorena SP: histórico e situação atual - Estratégia Concursos",
-     "link": "https://concursos.estrategia.com/portal/concurso-prefeitura-lorena/",
-     "uf": "SP",
+     "titulo": "Concurso CRQ 9 (PR): provas aplicadas e gabaritos divulgados - Estratégia Concursos",
+     "link": "https://concursos.estrategia.com/portal/concurso-crq-9/",
+     "uf": "PR",
      "status": "encerrada",
      "status_rotulo": "Inscrições encerradas",
      "insc_ini": null,
      "insc_fim": null,
-     "prova_data": null,
+     "prova_data": "2026-12-01",
      "remuneracao": [
-      "R$ 20.402,06",
-      "R$ 16.353,01",
-      "R$ 10.742,56"
+      "R$ 10.727,55",
+      "R$ 3.459,01",
+      "R$ 1.540,00"
      ],
      "quimica_industrial": false,
      "abrange_quimica": true,
      "perito": false,
      "novo": false,
-     "noticia": "2026-10-01",
+     "noticia": "2026-12-01",
      "grupo": "Brasil - todos os estados"
     },
     {
@@ -2020,6 +2078,27 @@
        "link": "https://concursos.estrategia.com/portal/concurso-ifsc/"
       }
      ]
+    },
+    {
+     "titulo": "Concurso Lorena SP: histórico e situação atual - Estratégia Concursos",
+     "link": "https://concursos.estrategia.com/portal/concurso-prefeitura-lorena/",
+     "uf": "SP",
+     "status": "encerrada",
+     "status_rotulo": "Inscrições encerradas",
+     "insc_ini": null,
+     "insc_fim": null,
+     "prova_data": null,
+     "remuneracao": [
+      "R$ 20.402,06",
+      "R$ 16.353,01",
+      "R$ 10.742,56"
+     ],
+     "quimica_industrial": false,
+     "abrange_quimica": true,
+     "perito": false,
+     "novo": false,
+     "noticia": "2026-10-01",
+     "grupo": "Brasil - todos os estados"
     },
     {
      "titulo": "Gabarito SEED PR 2026 sai hoje (20/10); consulte aqui - FiiBrasil",
